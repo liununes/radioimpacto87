@@ -49,10 +49,13 @@ const App = () => {
           getSiteConfig("theme"),
           getSiteConfig("streaming")
         ]);
-        if (active) setLoadingLogo(streaming?.logo || theme?.logo || "");
+        if (active) {
+          const logoUrl = streaming?.logo || theme?.logo || "";
+          setLoadingLogo(logoUrl);
+          if (!logoUrl) setSiteReady(true);
+        }
       } catch (error) {
         console.error("Erro ao carregar configurações iniciais do site:", error);
-      } finally {
         if (active) setSiteReady(true);
       }
     };
@@ -63,13 +66,15 @@ const App = () => {
   if (!siteReady) {
     return (
       <main className="fixed inset-0 z-[9999] flex items-center justify-center bg-white">
-        {loadingLogo && (
+        {loadingLogo ? (
           <img
             src={loadingLogo}
             alt="Logo da rádio"
             className="max-h-36 max-w-[min(70vw,280px)] object-contain"
+            onLoad={() => setSiteReady(true)}
+            onError={() => setSiteReady(true)}
           />
-        )}
+        ) : null}
       </main>
     );
   }
