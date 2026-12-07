@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { getSiteConfig } from "@/lib/radioStore";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -35,50 +37,88 @@ import AdminPerfil from "./pages/admin/AdminPerfil";
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <AuthProvider>
-        <ThemeLoader />
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <MaintenanceGuard>
-            <Routes>
-              <Route element={<ClientLayout />}>
-                <Route path="/" element={<Index />} />
-                <Route path="/programacao" element={<ProgramacaoPage />} />
-                <Route path="/player" element={<PlayerPage />} />
-              </Route>
-              <Route path="/admin/login" element={<AdminLogin />} />
-              <Route path="/admin/reset-password" element={<AdminResetPassword />} />
-              <Route path="/admin" element={<AdminLayout />}>
-                <Route index element={<AdminHome />} />
-                <Route path="media" element={<AdminMedia />} />
-                <Route path="streaming" element={<AdminStreaming />} />
-                <Route path="aparencia" element={<AdminAparencia />} />
-                <Route path="locutores" element={<AdminLocutores />} />
-                <Route path="programacao" element={<AdminProgramacao />} />
-                <Route path="slides" element={<AdminSlides />} />
-                <Route path="fotos" element={<AdminFotos />} />
-                <Route path="noticias" element={<AdminNoticias />} />
-                <Route path="entretenimento" element={<AdminEntretenimento />} />
-                <Route path="pedidos" element={<AdminPedidos />} />
-                <Route path="sobre" element={<AdminSobre />} />
-                <Route path="patrocinadores" element={<AdminSponsors />} />
-                <Route path="promocoes" element={<AdminPromos />} />
-                <Route path="estatisticas" element={<AdminEstatisticas />} />
-                <Route path="usuarios" element={<AdminUsuarios />} />
-                <Route path="danger-zone" element={<AdminDangerZone />} />
-                <Route path="perfil" element={<AdminPerfil />} />
-              </Route>
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </MaintenanceGuard>
-        </BrowserRouter>
-      </AuthProvider>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+const App = () => {
+  const [siteReady, setSiteReady] = useState(false);
+  const [loadingLogo, setLoadingLogo] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    const initializeSite = async () => {
+      try {
+        const [theme, streaming] = await Promise.all([
+          getSiteConfig("theme"),
+          getSiteConfig("streaming")
+        ]);
+        if (active) setLoadingLogo(streaming?.logo || theme?.logo || "");
+      } catch (error) {
+        console.error("Erro ao carregar configurações iniciais do site:", error);
+      } finally {
+        if (active) setSiteReady(true);
+      }
+    };
+    initializeSite();
+    return () => { active = false; };
+  }, []);
+
+  if (!siteReady) {
+    return (
+      <main className="fixed inset-0 z-[9999] flex items-center justify-center bg-white">
+        {loadingLogo && (
+          <img
+            src={loadingLogo}
+            alt="Logo da rádio"
+            className="max-h-36 max-w-[min(70vw,280px)] object-contain"
+          />
+        )}
+      </main>
+    );
+  }
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <AuthProvider>
+          <ThemeLoader />
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <MaintenanceGuard>
+              <Routes>
+                <Route element={<ClientLayout />}>
+                  <Route path="/" element={<Index />} />
+                  <Route path="/programacao" element={<ProgramacaoPage />} />
+                  <Route path="/player" element={<PlayerPage />} />
+                </Route>
+                <Route path="/admin/login" element={<AdminLogin />} />
+                <Route path="/admin/reset-password" element={<AdminResetPassword />} />
+                <Route path="/admin" element={<AdminLayout />}>
+                  <Route index element={<AdminHome />} />
+                  <Route path="media" element={<AdminMedia />} />
+                  <Route path="streaming" element={<AdminStreaming />} />
+                  <Route path="aparencia" element={<AdminAparencia />} />
+                  <Route path="locutores" element={<AdminLocutores />} />
+                  <Route path="programacao" element={<AdminProgramacao />} />
+                  <Route path="slides" element={<AdminSlides />} />
+                  <Route path="fotos" element={<AdminFotos />} />
+                  <Route path="noticias" element={<AdminNoticias />} />
+                  <Route path="entretenimento" element={<AdminEntretenimento />} />
+                  <Route path="pedidos" element={<AdminPedidos />} />
+                  <Route path="sobre" element={<AdminSobre />} />
+                  <Route path="patrocinadores" element={<AdminSponsors />} />
+                  <Route path="promocoes" element={<AdminPromos />} />
+                  <Route path="estatisticas" element={<AdminEstatisticas />} />
+                  <Route path="usuarios" element={<AdminUsuarios />} />
+                  <Route path="danger-zone" element={<AdminDangerZone />} />
+                  <Route path="perfil" element={<AdminPerfil />} />
+                </Route>
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </MaintenanceGuard>
+          </BrowserRouter>
+        </AuthProvider>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;
