@@ -102,12 +102,8 @@ const Navigation = () => {
           {/* Logo Section - BIGGER and MORE VISIBLE */}
           <Link to="/" className="flex items-center gap-5 shrink-0 group">
             <div 
-              className="w-16 h-16 md:w-20 md:h-20 rounded-2xl flex items-center justify-center text-white shadow-2xl group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 relative overflow-hidden p-3"
-              style={{
-                background: `linear-gradient(135deg, var(--logo-circle-1), var(--logo-circle-2))`
-              }}
+              className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center transition-transform duration-300 group-hover:scale-105 relative"
             >
-              <div className="absolute inset-0 bg-black/10 mix-blend-overlay" />
               {theme.logo ? (
                 <img src={theme.logo} alt="Logo" className="w-full h-full object-contain relative z-10" />
               ) : (
