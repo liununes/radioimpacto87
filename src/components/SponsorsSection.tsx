@@ -34,6 +34,8 @@ const SponsorsSection = () => {
                 <img
                   src={sponsor.logo}
                   alt={sponsor.nome}
+                  loading="lazy"
+                  decoding="async"
                   className="max-w-full max-h-full object-contain"
                 />
               </div>
