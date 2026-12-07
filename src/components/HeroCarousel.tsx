@@ -59,7 +59,7 @@ const HeroCarousel = () => {
           }`}
         >
           <img
-            src={slide.image}
+            src={i === current || i === (current + 1) % slides.length ? slide.image : undefined}
             alt={slide.title || "Imagem de destaque"}
             className="absolute inset-0 h-full w-full object-contain object-center"
             onLoad={(event) => {
@@ -71,8 +71,9 @@ const HeroCarousel = () => {
                 }));
               }
             }}
-            loading={i === 0 ? "eager" : "lazy"}
+            loading={i === current ? "eager" : "lazy"}
             decoding="async"
+            fetchPriority={i === current ? "high" : "auto"}
           />
 
           {slide.title && (
