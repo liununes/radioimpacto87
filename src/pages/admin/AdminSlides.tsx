@@ -6,19 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { type Slide, getSlides, saveSlide, deleteSlide } from "@/lib/radioStore";
 import { toast } from "sonner";
-
-// Lê a imagem original sem redimensionar, recortar ou alterar sua proporção.
-function fileToImageBase64(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === "string") resolve(reader.result);
-      else reject(new Error("Não foi possível ler a imagem."));
-    };
-    reader.onerror = () => reject(new Error("Não foi possível abrir a imagem selecionada."));
-    reader.readAsDataURL(file);
-  });
-}
+import { optimizeImage } from "@/lib/imageOptimizer";
 
 function readImageDimensions(src: string): Promise<{ width: number; height: number }> {
   return new Promise((resolve, reject) => {
@@ -142,7 +130,7 @@ const AdminSlides = () => {
   const handleImageChange = async (file?: File) => {
     if (!file) return;
     try {
-      const imageData = await fileToImageBase64(file);
+      const imageData = await optimizeImage(file, { maxWidth: REQUIRED_WIDTH, maxHeight: REQUIRED_HEIGHT, quality: 0.82 });
       setImagem(imageData);
       setDimensoesImagem(null);
       const dimensions = await readImageDimensions(imageData);
@@ -275,7 +263,7 @@ const AdminSlides = () => {
             </div>
             <CardContent className="p-4">
               <h5 className="text-sm font-bold text-foreground truncate">{slide.titulo}</h5>
-              <p className="text-xs font-semibold text-muted-foreground mt-1">Imagem original · proporção preservada</p>
+              <p className="text-xs font-semibold text-muted-foreground mt-1">WebP otimizada · proporção preservada</p>
             </CardContent>
           </Card>
         ))}
