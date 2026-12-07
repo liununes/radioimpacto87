@@ -9,17 +9,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
 import { type Noticia, getNoticias, saveNoticia, deleteNoticia, getCategorias, saveCategorias } from "@/lib/noticiasStore";
 import { toast } from "sonner";
+import { optimizeImage } from "@/lib/imageOptimizer";
 
 import { useSearchParams } from "react-router-dom";
-
-const fileToBase64 = (file: File): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onload = () => resolve(reader.result as string);
-    reader.onerror = error => reject(error);
-  });
-};
 
 const AdminNoticias = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -280,7 +272,7 @@ const AdminNoticias = () => {
                                 <div className="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                                    <label className="cursor-pointer bg-primary text-primary-foreground p-2 rounded-full hover:bg-primary/90 shadow-sm transition-colors">
                                       <Upload className="w-5 h-5" />
-                                      <input type="file" accept="image/*" className="hidden" onChange={async e => { const f = e.target.files?.[0]; if (f) setImagem(await fileToBase64(f)); }} />
+                                      <input type="file" accept="image/*" className="hidden" onChange={async e => { const f = e.target.files?.[0]; if (f) setImagem(await optimizeImage(f, { maxWidth: 1400, maxHeight: 1400, quality: 0.78 })); }} />
                                    </label>
                                    <Button variant="ghost" className="bg-destructive text-destructive-foreground hover:bg-destructive/90 p-2 h-9 w-9 rounded-full" onClick={(e) => { e.stopPropagation(); setImagem(""); }}><Trash2 className="w-5 h-5" /></Button>
                                 </div>
