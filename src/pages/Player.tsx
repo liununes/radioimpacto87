@@ -59,40 +59,55 @@ const PlayerPage = () => {
     }
   };
 
-  const togglePlay = () => {
-    if (audioRef.current && siteConfig.streamUrl) {
-      if (isPlaying) {
-        audioRef.current.pause();
-      } else {
-        let url = siteConfig.streamUrl;
-        const isProxied = url.includes('/radio/') || url.includes('/listen/');
-        
-        if (!isProxied && !url.endsWith(';') && !url.includes('?')) {
-          url += ';';
-        }
-        
-        audioRef.current.src = url;
-        audioRef.current.load();
-        audioRef.current.volume = isMuted ? 0 : volume;
-        
-        const playPromise = audioRef.current.play();
-        if (playPromise !== undefined) {
-          playPromise.catch(err => {
-             console.error("Erro ao tocar áudio:", err);
-             if (audioRef.current) {
-               audioRef.current.src = siteConfig.streamUrl;
-               audioRef.current.load();
-               audioRef.current.play().catch(e => console.error(e));
-             }
-          });
-        }
-      }
-      setIsPlaying(!isPlaying);
-      // Notificar o ThemeLoader para atualizar a presença
-      window.dispatchEvent(new CustomEvent('radio-play-state', { detail: { isPlaying: !isPlaying } }));
-    } else if (!siteConfig.streamUrl) {
-       toast.error("URL de streaming não configurada!");
+  const togglePlay = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+      window.dispatchEvent(new CustomEvent('radio-play-state', { detail: { isPlaying: false } }));
+      return;
     }
+
+    // The listener may click before the asynchronous config load finishes.
+    let streamUrl = siteConfig.streamUrl;
+    if (!streamUrl) {
+      const streaming = await getSiteConfig("streaming");
+      streamUrl = streaming?.streamUrl;
+      if (streaming) setSiteConfig((current: any) => ({ ...current, ...streaming }));
+    }
+
+    if (!streamUrl) {
+      toast.error("URL de streaming não configurada!");
+      return;
+    }
+
+    const isProxied = streamUrl.includes('/radio/') || streamUrl.includes('/listen/');
+    const formattedUrl = !isProxied && !streamUrl.endsWith(';') && !streamUrl.includes('?')
+      ? streamUrl + ';'
+      : streamUrl;
+
+    audio.volume = isMuted ? 0 : volume;
+    audio.src = formattedUrl;
+    audio.load();
+
+    try {
+      await audio.play();
+    } catch (firstError) {
+      try {
+        audio.src = streamUrl;
+        audio.load();
+        await audio.play();
+      } catch (error) {
+        console.error("Erro ao tocar áudio:", error);
+        toast.error("Não foi possível iniciar a transmissão. Tente novamente.");
+        return;
+      }
+    }
+
+    setIsPlaying(true);
+    window.dispatchEvent(new CustomEvent('radio-play-state', { detail: { isPlaying: true } }));
   };
 
   return (
