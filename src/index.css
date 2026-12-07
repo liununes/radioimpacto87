@@ -364,6 +364,12 @@
 .radio-site-shell > nav.sticky .container {
   max-width: 1440px;
 }
+.radio-site-shell > nav.sticky .radio-nav-link:hover {
+  color: var(--nav-item-hover) !important;
+}
+.radio-site-shell > nav.sticky .radio-nav-link.is-active:hover {
+  color: var(--nav-item-active-text) !important;
+}
 .radio-site-shell > nav.sticky a:focus-visible,
 .radio-site-shell > nav.sticky button:focus-visible {
   outline: 2px solid var(--clube-yellow);
