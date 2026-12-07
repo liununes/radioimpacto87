@@ -89,7 +89,7 @@ export const FeaturedNews = ({ news, loading }: { news: NewsItem[]; loading: boo
             <article className="news-feature-card" key={activeNews.id}>
               {activeNews.imagem && (
                 <div className="news-feature-image-wrap">
-                  <img src={activeNews.imagem} alt={activeNews.titulo} className="news-feature-image" />
+                  <img src={activeNews.imagem} alt={activeNews.titulo} className="news-feature-image" loading="eager" fetchPriority="high" decoding="async" />
                   <span className="news-feature-counter">{activeIndex + 1} / {mainNews.length}</span>
                 </div>
               )}
@@ -166,7 +166,7 @@ export const FeaturedNews = ({ news, loading }: { news: NewsItem[]; loading: boo
               </DialogHeader>
               <div className="news-full-body px-5 py-5 sm:px-6 sm:py-6">
                 {selectedNews.imagem && (
-                  <img src={selectedNews.imagem} alt={selectedNews.titulo} className="mb-5 max-h-[300px] w-full rounded-xl object-cover" />
+                  <img src={selectedNews.imagem} alt={selectedNews.titulo} className="mb-5 max-h-[300px] w-full rounded-xl object-cover" loading="lazy" decoding="async" />
                 )}
                 <div className="news-full-copy whitespace-pre-wrap break-words text-[0.95rem] leading-7 text-slate-700 dark:text-slate-200">
                   {selectedNews.conteudo?.trim() || selectedNews.resumo || "O conteúdo completo desta notícia ainda não foi informado."}
