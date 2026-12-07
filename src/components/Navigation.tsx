@@ -153,8 +153,8 @@ const Navigation = () => {
                   key={item.label}
                   to={toValue}
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className={`text-[10px] xl:text-[11px] font-black tracking-[0.15em] transition-all relative group py-2 whitespace-nowrap ${isActive ? "text-accent" : ""}`}
-                  style={{ color: isActive ? 'var(--nav-item-active)' : 'var(--nav-item-color)' }}
+                  className={`radio-nav-link text-[10px] xl:text-[11px] font-black tracking-[0.15em] transition-all relative group py-2 whitespace-nowrap ${isActive ? "is-active" : ""}`}
+                  style={{ color: isActive ? 'var(--nav-item-active-text)' : 'var(--nav-item-color)' }}
                 >
                   {item.label}
                   <div className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-[var(--nav-item-active)] transition-transform origin-left ${isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
