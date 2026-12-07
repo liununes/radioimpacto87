@@ -65,12 +65,12 @@ const App = () => {
 
   if (!siteReady) {
     return (
-      <main className="fixed inset-0 z-[9999] flex items-center justify-center bg-white">
+      <main className="fixed inset-0 z-[9999] flex items-center justify-center bg-transparent">
         {loadingLogo ? (
           <img
             src={loadingLogo}
             alt="Logo da rádio"
-            className="max-h-36 max-w-[min(70vw,280px)] object-contain"
+            className="max-h-36 max-w-[min(70vw,280px)] object-contain bg-transparent"
             onLoad={() => setSiteReady(true)}
             onError={() => setSiteReady(true)}
           />
