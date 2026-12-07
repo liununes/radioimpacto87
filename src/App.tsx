@@ -92,8 +92,8 @@ const App = () => {
                 <Route element={<ClientLayout />}>
                   <Route path="/" element={<Index />} />
                   <Route path="/programacao" element={<ProgramacaoPage />} />
-                  <Route path="/player" element={<PlayerPage />} />
                 </Route>
+                <Route path="/player" element={<PlayerPage />} />
                 <Route path="/admin/login" element={<AdminLogin />} />
                 <Route path="/admin/reset-password" element={<AdminResetPassword />} />
                 <Route path="/admin" element={<AdminLayout />}>
