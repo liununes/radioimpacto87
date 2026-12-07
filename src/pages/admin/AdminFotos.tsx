@@ -6,15 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { type Foto, getFotos, saveFoto, deleteFoto } from "@/lib/radioStore";
 import { toast } from "sonner";
-
-function fileToBase64(file: File): Promise<string> {
-  return new Promise((res, rej) => {
-    const reader = new FileReader();
-    reader.onload = () => res(reader.result as string);
-    reader.onerror = rej;
-    reader.readAsDataURL(file);
-  });
-}
+import { optimizeImage } from "@/lib/imageOptimizer";
 
 const AdminFotos = () => {
   const [fotos, setFotos] = useState<Foto[]>([]);
@@ -34,7 +26,7 @@ const AdminFotos = () => {
     if (!files) return;
     const bases: string[] = [];
     for (let i = 0; i < files.length; i++) {
-      bases.push(await fileToBase64(files[i]));
+      bases.push(await optimizeImage(files[i], { maxWidth: 1600, maxHeight: 1600, quality: 0.78 }));
     }
     setImagens(prev => [...prev, ...bases]);
   };
