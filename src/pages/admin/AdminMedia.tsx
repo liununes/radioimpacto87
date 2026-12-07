@@ -5,11 +5,14 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getFotos, deleteFoto, saveFoto, type Foto } from "@/lib/radioStore";
 import { toast } from "sonner";
+import { migrateLegacyImagesToWebP } from "@/lib/imageMigration";
 
 const AdminMedia = () => {
   const [media, setMedia] = useState<Foto[]>([]);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
+  const [migrating, setMigrating] = useState(false);
+  const [migrationStatus, setMigrationStatus] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [newImageUrl, setNewImageUrl] = useState("");
@@ -25,6 +28,25 @@ const AdminMedia = () => {
   useEffect(() => {
     fetchData();
   }, []);
+
+  const handleMigration = async () => {
+    if (!confirm("Converter imagens antigas em PNG/JPG armazenadas no banco para WebP? Os registros e links serão mantidos.")) return;
+    setMigrating(true);
+    setMigrationStatus("Iniciando conversão...");
+    try {
+      const result = await migrateLegacyImagesToWebP(setMigrationStatus);
+      const summary = `${result.converted} convertida(s), ${result.skipped} ignorada(s), ${result.errors} erro(s).`;
+      toast.success("Conversão concluída: " + summary);
+      setMigrationStatus("Concluído: " + summary);
+      await fetchData();
+    } catch (error) {
+      console.error(error);
+      toast.error("Não foi possível concluir a conversão.");
+      setMigrationStatus("Conversão interrompida. Consulte o console para detalhes.");
+    } finally {
+      setMigrating(false);
+    }
+  };
 
   const handleUpload = async () => {
     if (!newImageUrl.trim()) return;
@@ -86,6 +108,20 @@ const AdminMedia = () => {
            </Button>
         </div>
       </div>
+
+      <Card className="border border-border bg-card">
+        <CardContent className="p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h3 className="font-semibold">Otimizar imagens antigas</h3>
+            <p className="text-sm text-muted-foreground mt-1">Converte imagens PNG/JPG armazenadas no banco para WebP, mantendo registros e referências.</p>
+            {migrationStatus && <p className="text-xs text-muted-foreground mt-2">{migrationStatus}</p>}
+          </div>
+          <Button onClick={handleMigration} disabled={migrating} variant="outline" className="shrink-0">
+            {migrating ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : <ImageIcon className="w-4 h-4 mr-2" />}
+            {migrating ? "Convertendo..." : "Converter imagens antigas"}
+          </Button>
+        </CardContent>
+      </Card>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-4">
