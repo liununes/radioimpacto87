@@ -281,7 +281,7 @@ const AdminNoticias = () => {
                               <label className="absolute inset-0 flex flex-col items-center justify-center cursor-pointer hover:bg-primary/5 transition-colors gap-2">
                                  <Upload className="w-8 h-8 text-muted-foreground/40" />
                                  <span className="text-xs font-medium text-muted-foreground/60 uppercase tracking-widest">Upload de Imagem</span>
-                                 <input type="file" accept="image/*" className="hidden" onChange={async e => { const f = e.target.files?.[0]; if (f) setImagem(await fileToBase64(f)); }} />
+                                 <input type="file" accept="image/*" className="hidden" onChange={async e => { const f = e.target.files?.[0]; if (f) setImagem(await optimizeImage(f, { maxWidth: 1400, maxHeight: 1400, quality: 0.78 })); }} />
                               </label>
                             )}
                          </div>
