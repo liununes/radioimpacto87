@@ -7,15 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { type Locutor, getLocutores, saveLocutor, deleteLocutor } from "@/lib/radioStore";
 import { toast } from "sonner";
-
-function fileToBase64(file: File): Promise<string> {
-  return new Promise((res, rej) => {
-    const reader = new FileReader();
-    reader.onload = () => res(reader.result as string);
-    reader.onerror = rej;
-    reader.readAsDataURL(file);
-  });
-}
+import { optimizeImage } from "@/lib/imageOptimizer";
 
 const AdminLocutores = () => {
   const [locutores, setLocutores] = useState<Locutor[]>([]);
@@ -73,7 +65,7 @@ const AdminLocutores = () => {
 
   const handleFoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) setFoto(await fileToBase64(file));
+    if (file) setFoto(await optimizeImage(file, { maxWidth: 800, maxHeight: 800, quality: 0.78 }));
   };
 
   return (    <div className="space-y-10 pb-20 animate-in fade-in slide-in-from-bottom-4 duration-1000">
