@@ -225,6 +225,50 @@ const AdminAparencia = () => {
               <div className="space-y-8">
                  <Card className="rounded-xl border border-border shadow-sm overflow-hidden bg-card text-card-foreground">
                     <CardHeader className="p-6 border-b border-border/50">
+                      <CardTitle className="text-base font-bold text-foreground">Barra superior do site</CardTitle>
+                      <CardDescription>Altere o degradê, os textos e os destaques do menu principal.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="p-6 space-y-6">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div className="space-y-2">
+                          <Label className="text-xs font-semibold">Cor inicial do fundo</Label>
+                          <input aria-label="Cor inicial do fundo da barra superior" type="color" value={theme.headerGradStart || "#002e5d"} onChange={e => updateField("headerGradStart", e.target.value)} className="w-full h-12 rounded-lg cursor-pointer border p-1" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label className="text-xs font-semibold">Cor final do fundo</Label>
+                          <input aria-label="Cor final do fundo da barra superior" type="color" value={theme.headerGradEnd || "#001a35"} onChange={e => updateField("headerGradEnd", e.target.value)} className="w-full h-12 rounded-lg cursor-pointer border p-1" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label className="text-xs font-semibold">Texto dos menus</Label>
+                          <input aria-label="Cor do texto dos menus" type="color" value={theme.navItemColor || "#ffffff"} onChange={e => updateField("navItemColor", e.target.value)} className="w-full h-12 rounded-lg cursor-pointer border p-1" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label className="text-xs font-semibold">Texto ao passar o mouse</Label>
+                          <input aria-label="Cor do texto ao passar o mouse" type="color" value={theme.navItemHoverColor || "#ffed32"} onChange={e => updateField("navItemHoverColor", e.target.value)} className="w-full h-12 rounded-lg cursor-pointer border p-1" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label className="text-xs font-semibold">Texto do menu selecionado</Label>
+                          <input aria-label="Cor do texto do menu selecionado" type="color" value={theme.navItemActiveTextColor || "#002e5d"} onChange={e => updateField("navItemActiveTextColor", e.target.value)} className="w-full h-12 rounded-lg cursor-pointer border p-1" />
+                        </div>
+                        <div className="space-y-2">
+                          <Label className="text-xs font-semibold">Destaque e linha do menu</Label>
+                          <input aria-label="Cor de destaque do menu" type="color" value={theme.navItemActiveColor || "#ffed32"} onChange={e => updateField("navItemActiveColor", e.target.value)} className="w-full h-12 rounded-lg cursor-pointer border p-1" />
+                        </div>
+                      </div>
+                      <div className="rounded-xl overflow-hidden shadow-md">
+                        <div className="px-5 py-4 flex flex-wrap items-center justify-between gap-4" style={{ background: `linear-gradient(to right, ${theme.headerGradStart || "#002e5d"}, ${theme.headerGradEnd || "#001a35"})` }}>
+                          <span className="font-black text-white">PRÉVIA DA BARRA</span>
+                          <div className="flex gap-4 text-xs font-bold">
+                            <span style={{ color: theme.navItemColor || "#ffffff" }}>INÍCIO</span>
+                            <span style={{ color: theme.navItemHoverColor || "#ffed32" }}>SOBRE</span>
+                            <span style={{ color: theme.navItemActiveTextColor || "#002e5d", backgroundColor: theme.navItemActiveColor || "#ffed32" }} className="px-2 py-1 rounded">CONTATO</span>
+                          </div>
+                        </div>
+                      </div>
+                    </CardContent>
+                 </Card>
+                 <Card className="rounded-xl border border-border shadow-sm overflow-hidden bg-card text-card-foreground">
+                    <CardHeader className="p-6 border-b border-border/50">
                       <CardTitle className="text-base font-bold text-foreground">Botão Play (Ao Vivo)</CardTitle>
                     </CardHeader>
                     <CardContent className="p-8 space-y-6">
