@@ -130,6 +130,7 @@ export interface ThemeConfig {
   navMenus?: { label: string; href: string }[];
   // Admin Panel (Back-end) Colors & Brand
   adminSettingsBg?: string;
+  adminSettingsBgEnd?: string;
   adminSettingsCardBg?: string;
   adminSettingsCardBorder?: string;
   adminSettingsTitleColor?: string;
@@ -299,6 +300,7 @@ export const DEFAULT_THEME: ThemeConfig = {
     labelOnAir: "NO AR AGORA",
   },
   adminSettingsBg: "#f1f5f9",
+  adminSettingsBgEnd: "#e2e8f0",
   adminSettingsCardBg: "#ffffff",
   adminSettingsCardBorder: "#dbe3ee",
   adminSettingsTitleColor: "#002e5d",
@@ -409,6 +411,7 @@ export function applyTheme(config: ThemeConfig) {
 
   // Admin Variables
   root.style.setProperty("--admin-settings-bg", config.adminSettingsBg || "#f1f5f9");
+  root.style.setProperty("--admin-settings-bg-end", config.adminSettingsBgEnd || "#e2e8f0");
   root.style.setProperty("--admin-settings-card-bg", config.adminSettingsCardBg || "#ffffff");
   root.style.setProperty("--admin-settings-card-border", config.adminSettingsCardBorder || "#dbe3ee");
   root.style.setProperty("--admin-settings-title", config.adminSettingsTitleColor || "#002e5d");
