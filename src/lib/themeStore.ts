@@ -129,6 +129,14 @@ export interface ThemeConfig {
   };
   navMenus?: { label: string; href: string }[];
   // Admin Panel (Back-end) Colors & Brand
+  adminSettingsBg?: string;
+  adminSettingsCardBg?: string;
+  adminSettingsCardBorder?: string;
+  adminSettingsTitleColor?: string;
+  adminSettingsDescriptionColor?: string;
+  adminSettingsIconColor?: string;
+  adminSettingsActiveBg?: string;
+  adminSettingsActiveText?: string;
   adminBlue: string;
   adminYellow: string;
   adminText: string;
@@ -290,6 +298,14 @@ export const DEFAULT_THEME: ThemeConfig = {
     btnSend: "ENVIAR PEDIDO",
     labelOnAir: "NO AR AGORA",
   },
+  adminSettingsBg: "#f1f5f9",
+  adminSettingsCardBg: "#ffffff",
+  adminSettingsCardBorder: "#dbe3ee",
+  adminSettingsTitleColor: "#002e5d",
+  adminSettingsDescriptionColor: "#64748b",
+  adminSettingsIconColor: "#d6a900",
+  adminSettingsActiveBg: "#002e5d",
+  adminSettingsActiveText: "#ffffff",
   adminBlue: "#002e5d",
   adminYellow: "#ffed32",
   adminText: "#ffffff",
@@ -392,6 +408,14 @@ export function applyTheme(config: ThemeConfig) {
   root.style.setProperty("--player-controls-color", config.playerControlsColor || "#002e5d");
 
   // Admin Variables
+  root.style.setProperty("--admin-settings-bg", config.adminSettingsBg || "#f1f5f9");
+  root.style.setProperty("--admin-settings-card-bg", config.adminSettingsCardBg || "#ffffff");
+  root.style.setProperty("--admin-settings-card-border", config.adminSettingsCardBorder || "#dbe3ee");
+  root.style.setProperty("--admin-settings-title", config.adminSettingsTitleColor || "#002e5d");
+  root.style.setProperty("--admin-settings-description", config.adminSettingsDescriptionColor || "#64748b");
+  root.style.setProperty("--admin-settings-icon", config.adminSettingsIconColor || "#d6a900");
+  root.style.setProperty("--admin-settings-active-bg", config.adminSettingsActiveBg || "#002e5d");
+  root.style.setProperty("--admin-settings-active-text", config.adminSettingsActiveText || "#ffffff");
   root.style.setProperty("--admin-blue", config.adminBlue || "#002e5d");
   root.style.setProperty("--admin-yellow", config.adminYellow || "#ffed32");
   root.style.setProperty("--admin-text", config.adminText || "#ffffff");
