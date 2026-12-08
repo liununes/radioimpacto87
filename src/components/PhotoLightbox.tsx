@@ -24,8 +24,10 @@ const PhotoLightbox = ({ images, currentIndex, onClose, onNavigate }: PhotoLight
     };
   }, [handleKeyDown]);
 
+  if (!images[currentIndex]) return null;
+
   return (
-    <div className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-md flex items-center justify-center" onClick={onClose}>
+    <div className="fixed inset-0 z-[100] bg-background/90 backdrop-blur-sm flex items-center justify-center p-5" onClick={onClose}>
       <button onClick={onClose} className="absolute top-4 right-4 w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors z-10">
         <X className="w-5 h-5 text-foreground" />
       </button>
@@ -34,13 +36,13 @@ const PhotoLightbox = ({ images, currentIndex, onClose, onNavigate }: PhotoLight
         <>
           <button
             onClick={(e) => { e.stopPropagation(); onNavigate((currentIndex - 1 + images.length) % images.length); }}
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors z-10"
+            className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors z-10"
           >
             <ChevronLeft className="w-5 h-5 text-foreground" />
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); onNavigate((currentIndex + 1) % images.length); }}
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors z-10"
+            className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-muted flex items-center justify-center hover:bg-muted/80 transition-colors z-10"
           >
             <ChevronRight className="w-5 h-5 text-foreground" />
           </button>
@@ -50,12 +52,12 @@ const PhotoLightbox = ({ images, currentIndex, onClose, onNavigate }: PhotoLight
       <img
         src={images[currentIndex].src}
         alt={images[currentIndex].alt}
-        className="max-w-[90vw] max-h-[90vh] object-contain rounded-lg"
+        className="h-auto w-auto max-w-[min(86vw,680px)] max-h-[76vh] object-contain rounded-lg shadow-xl"
         onClick={(e) => e.stopPropagation()}
       />
 
       {images.length > 1 && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm text-muted-foreground">
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 text-sm text-muted-foreground">
           {currentIndex + 1} / {images.length}
         </div>
       )}
