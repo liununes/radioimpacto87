@@ -114,16 +114,16 @@ const ProgramacaoPage = () => {
                     key={`${diaSelecionado}-${prog.id}`}
                     className={`group overflow-hidden rounded-xl border bg-card transition-all duration-300 hover:-translate-y-1 ${isAoVivo ? "border-red-500 shadow-lg shadow-red-500/15" : "border-border shadow-sm"}`}
                   >
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
+                    <div className="flex w-full items-center justify-center overflow-hidden bg-muted">
                       {foto ? (
                         <img
                           src={foto}
                           alt={`Imagem do programa ${prog.nome}`}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 cursor-zoom-in"
+                          className="block h-auto max-h-[240px] w-full object-contain cursor-zoom-in"
                           onClick={() => imgIndex >= 0 && setLightboxIndex(imgIndex)}
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center">
+                        <div className="flex h-[180px] w-full items-center justify-center">
                           <Radio className="h-10 w-10 text-muted-foreground/40" />
                         </div>
                       )}
