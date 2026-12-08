@@ -489,7 +489,6 @@ const AdminAparencia = () => {
                  </div>
                </div>
                <div className="space-y-2">
-                 <div className="space-y-2">
                   <Label className="text-xs font-semibold">Texto das abas não selecionadas</Label>
                   <div className="flex items-center gap-3">
                     <input type="color" value={theme.scheduleTabTextColor || "#cbd5e1"} onChange={e => updateField("scheduleTabTextColor", e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
