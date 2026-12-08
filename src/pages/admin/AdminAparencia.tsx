@@ -492,6 +492,7 @@ const AdminAparencia = () => {
                  <h4 className="mb-4 text-sm font-bold text-foreground">Cores dos textos</h4>
                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                    {([
+                     ["scheduleHeadingColor", "Título principal da página", "#002e5d"],
                      ["scheduleTitleColor", "Títulos dos programas", "#ffffff"],
                      ["scheduleTextColor", "Nome dos locutores", "#f1f5f9"],
                      ["scheduleMutedColor", "Textos secundários e abas", "#cbd5e1"],
