@@ -325,12 +325,6 @@ export const DEFAULT_THEME: ThemeConfig = {
   logoCircleColor2: "#ff8c00",
   footerLogoColor1: "#ffffff",
   footerLogoColor2: "#f3f4f6",
-  // Global public radio atmosphere
-  root.style.setProperty("--radio-atmosphere-display", config.radioAtmosphereEnabled === false ? "none" : "block");
-  root.style.setProperty("--radio-atmosphere-opacity", String(Math.max(0, Math.min(100, config.radioAtmosphereIntensity ?? 88)) / 100));
-  root.style.setProperty("--radio-atmosphere-blue", config.radioAtmosphereBlue || "#0757a6");
-  root.style.setProperty("--radio-atmosphere-yellow", config.radioAtmosphereYellow || "#e5bd20");
-
   // New Granular Defaults
   navItemColor: "#ffffff",
   navItemHoverColor: "#ffed32",
@@ -446,6 +440,12 @@ export function applyTheme(config: ThemeConfig) {
   root.style.setProperty("--logo-circle-2", config.logoCircleColor2 || "#ff8c00");
   root.style.setProperty("--footer-logo-1", config.footerLogoColor1 || "#ffffff");
   root.style.setProperty("--footer-logo-2", config.footerLogoColor2 || "#f3f4f6");
+
+  // Global public radio atmosphere
+  root.style.setProperty("--radio-atmosphere-display", config.radioAtmosphereEnabled === false ? "none" : "block");
+  root.style.setProperty("--radio-atmosphere-opacity", String(Math.max(0, Math.min(100, config.radioAtmosphereIntensity ?? 88)) / 100));
+  root.style.setProperty("--radio-atmosphere-blue", config.radioAtmosphereBlue || "#0757a6");
+  root.style.setProperty("--radio-atmosphere-yellow", config.radioAtmosphereYellow || "#e5bd20");
 
   // New Granular Variables
   root.style.setProperty("--nav-item-color", config.navItemColor || config.headerTextColor || "#ffffff");
