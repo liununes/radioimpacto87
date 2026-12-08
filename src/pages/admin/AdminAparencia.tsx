@@ -489,7 +489,36 @@ const AdminAparencia = () => {
                  </div>
                </div>
                <div className="space-y-2">
-                 <Label className="text-xs font-semibold">Fundo dos cartões dos programas</Label>
+                 <div className="space-y-2">
+                  <Label className="text-xs font-semibold">Texto das abas não selecionadas</Label>
+                  <div className="flex items-center gap-3">
+                    <input type="color" value={theme.scheduleTabTextColor || "#cbd5e1"} onChange={e => updateField("scheduleTabTextColor", e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
+                    <span className="text-xs font-mono text-muted-foreground">{theme.scheduleTabTextColor || "#cbd5e1"}</span>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-xs font-semibold">Fundo da aba selecionada</Label>
+                  <div className="flex items-center gap-3">
+                    <input type="color" value={theme.scheduleTabSelectedBg || "#002e5d"} onChange={e => updateField("scheduleTabSelectedBg", e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
+                    <span className="text-xs font-mono text-muted-foreground">{theme.scheduleTabSelectedBg || "#002e5d"}</span>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-xs font-semibold">Texto da aba selecionada</Label>
+                  <div className="flex items-center gap-3">
+                    <input type="color" value={theme.scheduleTabSelectedTextColor || "#ffffff"} onChange={e => updateField("scheduleTabSelectedTextColor", e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
+                    <span className="text-xs font-mono text-muted-foreground">{theme.scheduleTabSelectedTextColor || "#ffffff"}</span>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-xs font-semibold">Borda das abas dos dias</Label>
+                  <div className="flex items-center gap-3">
+                    <input type="color" value={theme.scheduleTabBorderColor || "#64748b"} onChange={e => updateField("scheduleTabBorderColor", e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
+                    <span className="text-xs font-mono text-muted-foreground">{theme.scheduleTabBorderColor || "#64748b"}</span>
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label className="text-xs font-semibold">Fundo dos cartões dos programas</Label>
                  <div className="flex items-center gap-3">
                    <input type="color" value={theme.scheduleCardBg || "#252b36"} onChange={e => updateField("scheduleCardBg", e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
                    <span className="text-xs font-mono text-muted-foreground">{theme.scheduleCardBg || "#252b36"}</span>
