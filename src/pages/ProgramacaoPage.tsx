@@ -3,6 +3,7 @@ import { Radio, Clock, ArrowLeft, CalendarDays, Mic2 } from "lucide-react";
 import { getProgramas, getLocutores, getProgramaAtual, type Programa, type Locutor } from "@/lib/radioStore";
 import PhotoLightbox from "@/components/PhotoLightbox";
 import { Link } from "react-router-dom";
+import RadioAtmosphere from "@/components/RadioAtmosphere";
 
 const DIAS_COMPLETOS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
 
@@ -50,6 +51,7 @@ const ProgramacaoPage = () => {
 
   return (
     <main className="radio-programacao-page relative isolate min-h-screen w-full max-w-full overflow-x-clip box-border" style={{ backgroundColor: "var(--schedule-page-bg, #ffffff)", color: "var(--text-content, hsl(var(--foreground)))" }}>
+      <RadioAtmosphere />
       <div className="schedule-ambient" aria-hidden="true">
         <span className="schedule-ambient__orb schedule-ambient__orb--one" />
         <span className="schedule-ambient__orb schedule-ambient__orb--two" />
