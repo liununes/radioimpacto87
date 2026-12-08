@@ -114,7 +114,7 @@ const ProgramacaoPage = () => {
                     key={`${diaSelecionado}-${prog.id}`}
                     className={`group overflow-hidden rounded-xl border bg-card transition-all duration-300 hover:-translate-y-1 ${isAoVivo ? "border-red-500 shadow-lg shadow-red-500/15" : "border-border shadow-sm"}`}
                   >
-                    <div className="flex w-full items-center justify-center overflow-hidden bg-muted">
+                    <div className="relative flex w-full items-center justify-center overflow-hidden bg-muted">
                       {foto ? (
                         <img
                           src={foto}
