@@ -161,6 +161,9 @@ export interface ThemeConfig {
   playerPageButtonBg?: string;
   playerPageButtonText?: string;
   playerPageArtworkBg?: string;
+  // Schedule page colors
+  schedulePageBg?: string;
+  scheduleCardBg?: string;
   // News / Plantão Colors
   plantaoTitleColor?: string;
   plantaoSubtitleColor?: string;
@@ -306,6 +309,8 @@ export const DEFAULT_THEME: ThemeConfig = {
   playerPageButtonBg: "#ffffff",
   playerPageButtonText: "#06172b",
   playerPageArtworkBg: "#102b49",
+  schedulePageBg: "#f1f2f5",
+  scheduleCardBg: "#252b36",
   plantaoTitleColor: "#002e5d",
   plantaoSubtitleColor: "#002e5d",
   plantaoLineColor: "#002e5d",
@@ -391,6 +396,8 @@ export function applyTheme(config: ThemeConfig) {
   root.style.setProperty("--player-live-border", config.playerLiveBorderColor || "#ffffff");
   root.style.setProperty("--player-live-border-size", config.showPlayerLiveBorder ? (config.playerLiveBorderSize || "8px") : "0px");
   
+  root.style.setProperty("--schedule-page-bg", config.schedulePageBg || "#f1f2f5");
+  root.style.setProperty("--schedule-card-bg", config.scheduleCardBg || "#252b36");
   root.style.setProperty("--plantao-title", config.plantaoTitleColor || config.clubeBlue || "#002e5d");
   root.style.setProperty("--plantao-subtitle", config.plantaoSubtitleColor || config.clubeBlue || "#002e5d");
   root.style.setProperty("--plantao-line", config.plantaoLineColor || config.clubeBlue || "#002e5d");
