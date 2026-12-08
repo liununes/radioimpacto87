@@ -164,6 +164,7 @@ export interface ThemeConfig {
   // Schedule page colors
   schedulePageBg?: string;
   scheduleCardBg?: string;
+  scheduleHeadingColor?: string;
   scheduleTitleColor?: string;
   scheduleTextColor?: string;
   scheduleMutedColor?: string;
@@ -315,6 +316,7 @@ export const DEFAULT_THEME: ThemeConfig = {
   playerPageArtworkBg: "#102b49",
   schedulePageBg: "#f1f2f5",
   scheduleCardBg: "#252b36",
+  scheduleHeadingColor: "#002e5d",
   scheduleTitleColor: "#ffffff",
   scheduleTextColor: "#f1f5f9",
   scheduleMutedColor: "#cbd5e1",
@@ -406,6 +408,7 @@ export function applyTheme(config: ThemeConfig) {
   
   root.style.setProperty("--schedule-page-bg", config.schedulePageBg || "#f1f2f5");
   root.style.setProperty("--schedule-card-bg", config.scheduleCardBg || "#252b36");
+  root.style.setProperty("--schedule-heading-color", config.scheduleHeadingColor || "#002e5d");
   root.style.setProperty("--schedule-title-color", config.scheduleTitleColor || "#ffffff");
   root.style.setProperty("--schedule-text-color", config.scheduleTextColor || "#f1f5f9");
   root.style.setProperty("--schedule-muted-color", config.scheduleMutedColor || "#cbd5e1");
