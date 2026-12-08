@@ -3,6 +3,7 @@ import { Play, Pause, Volume2, VolumeX, Radio } from "lucide-react";
 import { getSiteConfig, getProgramaAtual, type Programa, type Locutor } from "@/lib/radioStore";
 import { DEFAULT_THEME, type ThemeConfig } from "@/lib/themeStore";
 import { toast } from "sonner";
+import RadioAtmosphere from "@/components/RadioAtmosphere";
 
 const PlayerPage = () => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -124,8 +125,9 @@ const PlayerPage = () => {
 
   return (
     <main className="min-h-screen flex items-center justify-center px-5 py-10 font-sans" style={{ backgroundColor: pageTheme.playerPageBg || "#06172b", color: pageTheme.playerPageText || "#ffffff" }}>
+      <RadioAtmosphere />
       <audio ref={audioRef} preload="none" />
-      <section className="w-full max-w-sm flex flex-col items-center text-center">
+      <section className="relative z-10 w-full max-w-sm flex flex-col items-center text-center">
         <div className="flex items-center gap-2 mb-8 text-white/55">
           <Radio className="w-4 h-4" />
           <span className="text-xs font-semibold tracking-[0.22em] uppercase">{radioName}</span>
