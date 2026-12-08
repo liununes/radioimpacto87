@@ -164,6 +164,10 @@ export interface ThemeConfig {
   // Schedule page colors
   schedulePageBg?: string;
   scheduleTabBg?: string;
+  scheduleTabTextColor?: string;
+  scheduleTabSelectedBg?: string;
+  scheduleTabSelectedTextColor?: string;
+  scheduleTabBorderColor?: string;
   scheduleCardBg?: string;
   scheduleHeadingColor?: string;
   scheduleTitleColor?: string;
@@ -317,6 +321,10 @@ export const DEFAULT_THEME: ThemeConfig = {
   playerPageArtworkBg: "#102b49",
   schedulePageBg: "#ffffff",
   scheduleTabBg: "#252b36",
+  scheduleTabTextColor: "#cbd5e1",
+  scheduleTabSelectedBg: "#002e5d",
+  scheduleTabSelectedTextColor: "#ffffff",
+  scheduleTabBorderColor: "#64748b",
   scheduleCardBg: "#252b36",
   scheduleHeadingColor: "#002e5d",
   scheduleTitleColor: "#ffffff",
@@ -410,6 +418,10 @@ export function applyTheme(config: ThemeConfig) {
   
   root.style.setProperty("--schedule-page-bg", config.schedulePageBg || "#ffffff");
   root.style.setProperty("--schedule-tab-bg", config.scheduleTabBg || "#252b36");
+  root.style.setProperty("--schedule-tab-text", config.scheduleTabTextColor || config.scheduleMutedColor || "#cbd5e1");
+  root.style.setProperty("--schedule-tab-selected-bg", config.scheduleTabSelectedBg || config.scheduleHeadingColor || "#002e5d");
+  root.style.setProperty("--schedule-tab-selected-text", config.scheduleTabSelectedTextColor || "#ffffff");
+  root.style.setProperty("--schedule-tab-border", config.scheduleTabBorderColor || "#64748b");
   root.style.setProperty("--schedule-card-bg", config.scheduleCardBg || "#252b36");
   root.style.setProperty("--schedule-heading-color", config.scheduleHeadingColor || "#002e5d");
   root.style.setProperty("--schedule-title-color", config.scheduleTitleColor || "#ffffff");
