@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Radio, ArrowLeft } from "lucide-react";
+import { Radio, Clock, ArrowLeft } from "lucide-react";
 import { getProgramas, getLocutores, getProgramaAtual, type Programa, type Locutor } from "@/lib/radioStore";
 import PhotoLightbox from "@/components/PhotoLightbox";
 import { Link } from "react-router-dom";
@@ -35,6 +35,7 @@ const ProgramacaoPage = () => {
   }, []);
 
   const getLocutorFoto = (id: string) => locutores.find(l => l.id === id)?.foto || "";
+  const getLocutorNome = (id: string) => locutores.find(l => l.id === id)?.nome || "";
 
   const images = programas
     .map(p => ({ src: p.foto || getLocutorFoto(p.locutorId), alt: p.nome }))
@@ -111,18 +112,18 @@ const ProgramacaoPage = () => {
                 return (
                   <article
                     key={`${diaSelecionado}-${prog.id}`}
-                    className={`group relative overflow-hidden rounded-xl border bg-black transition-all duration-300 hover:-translate-y-1 ${isAoVivo ? "border-red-500 shadow-lg shadow-red-500/15" : "border-border shadow-sm"}`}
+                    className={`group overflow-hidden rounded-xl border bg-card transition-all duration-300 hover:-translate-y-1 ${isAoVivo ? "border-red-500 shadow-lg shadow-red-500/15" : "border-border shadow-sm"}`}
                   >
-                    <div className="relative aspect-[3/4] w-full bg-black">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
                       {foto ? (
                         <img
                           src={foto}
-                          alt={`Arte completa da programação: ${prog.nome}`}
-                          className="h-full w-full object-contain cursor-zoom-in"
+                          alt={`Imagem do programa ${prog.nome}`}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 cursor-zoom-in"
                           onClick={() => imgIndex >= 0 && setLightboxIndex(imgIndex)}
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center bg-muted">
+                        <div className="flex h-full w-full items-center justify-center">
                           <Radio className="h-10 w-10 text-muted-foreground/40" />
                         </div>
                       )}
@@ -132,6 +133,19 @@ const ProgramacaoPage = () => {
                           NO AR AGORA
                         </span>
                       )}
+                    </div>
+
+                    <div className="space-y-2 p-4">
+                      <h3 className="text-base font-extrabold uppercase leading-snug tracking-tight" style={{ color: "var(--text-title)" }}>
+                        {prog.nome}
+                      </h3>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        {getLocutorNome(prog.locutorId)}
+                      </p>
+                      <div className="flex items-center gap-2 border-t border-border pt-3 text-sm font-bold" style={{ color: "var(--text-detail)" }}>
+                        <Clock className="h-4 w-4 shrink-0" />
+                        <span>{prog.horaInicio} - {prog.horaFim}</span>
+                      </div>
                     </div>
                   </article>
                 );
