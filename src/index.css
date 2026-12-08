@@ -2014,6 +2014,8 @@
 .radio-site-shell { position: relative; isolation: isolate; }
 .radio-global-atmosphere {
   position: fixed;
+  display: var(--radio-atmosphere-display, block);
+  opacity: var(--radio-atmosphere-opacity, .88);
   z-index: 0;
   inset: 0;
   overflow: hidden;
@@ -2027,7 +2029,7 @@
   position: absolute;
   inset: 0;
   opacity: .34;
-  background-image: linear-gradient(rgba(0, 65, 125, .17) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 65, 125, .08) 1px, transparent 1px);
+  background-image: linear-gradient(color-mix(in srgb, var(--radio-atmosphere-blue, #0757a6) 24%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--radio-atmosphere-blue, #0757a6) 16%, transparent) 1px, transparent 1px);
   background-size: 54px 54px;
   mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
 }
@@ -2038,7 +2040,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   opacity: .27;
-  background: repeating-radial-gradient(circle, #073e72 0 1px, transparent 2px 8px), radial-gradient(circle, #0b5796 0 12%, #082f55 13% 15%, #071f38 16% 100%);
+  background: repeating-radial-gradient(circle, color-mix(in srgb, var(--radio-atmosphere-blue, #0757a6) 85%, #06172b) 0 1px, transparent 2px 8px), radial-gradient(circle, var(--radio-atmosphere-blue, #0757a6) 0 12%, #082f55 13% 15%, #071f38 16% 100%);
   box-shadow: 0 0 0 1px rgba(0, 70, 130, .22), 0 20px 70px rgba(0, 34, 70, .12);
   animation: radio-vinyl-spin 34s linear infinite;
 }
@@ -2099,7 +2101,7 @@
   width: 4px;
   height: 24%;
   border-radius: 10px;
-  background: linear-gradient(to top, #0757a6, #e5bd20);
+  background: linear-gradient(to top, var(--radio-atmosphere-blue, #0757a6), var(--radio-atmosphere-yellow, #e5bd20));
   transform-origin: center;
   animation: radio-wave-dance 1.05s ease-in-out infinite alternate;
 }
@@ -2110,7 +2112,7 @@
 .radio-global-atmosphere__wave--two { bottom: 18%; right: 8%; width: 180px; opacity: .4; transform: rotate(8deg); }
 .radio-global-atmosphere__note {
   position: absolute;
-  color: #d4a900;
+  color: var(--radio-atmosphere-yellow, #e5bd20);
   font-family: Georgia, serif;
   font-weight: 900;
   line-height: 1;
@@ -2125,7 +2127,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #f2c500;
+  background: var(--radio-atmosphere-yellow, #e5bd20);
   box-shadow: 0 0 0 7px rgba(242, 197, 0, .12), 0 0 24px rgba(242, 197, 0, .35);
   animation: radio-dot-beat 2.4s ease-in-out infinite;
 }
@@ -2157,6 +2159,16 @@
   .radio-global-atmosphere__wave--two { right: -12%; bottom: 13%; transform: scale(.7) rotate(8deg); }
   .radio-global-atmosphere__note--one { left: 5%; font-size: 42px; }
   .radio-global-atmosphere__note--two { right: 6%; font-size: 54px; }
+}
+
+/* Mantém a atmosfera visível entre as seções públicas sem comprometer os cartões. */
+.radio-home-content > #noticias,
+.radio-home-content > #promocoes,
+.radio-home-content > #galeria,
+.radio-home-content > .radio-music-section,
+.radio-home-content > .radio-about-section,
+.radio-home-content .radio-entertainment-section {
+  background-color: transparent !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .radio-global-atmosphere *,
