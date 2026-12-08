@@ -9,6 +9,7 @@ import PedidoSection from "@/components/PedidoSection";
 import { useTheme } from "@/hooks/useTheme";
 import { supabase } from "@/integrations/supabase/client";
 import { useEffect } from "react";
+import RadioAtmosphere from "@/components/RadioAtmosphere";
 
 const Index = () => {
   const theme = useTheme();
@@ -46,7 +47,9 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="radio-home-content">
+    <div className="radio-home-content relative isolate">
+      <RadioAtmosphere />
+      <div className="relative z-10">
       {theme.showSlides && <HeroCarousel />}
 
       {theme.showNews && (
@@ -107,6 +110,7 @@ const Index = () => {
       )}
 
       {theme.showSponsors && <SponsorsSection />}
+      </div>
     </div>
   );
 };
