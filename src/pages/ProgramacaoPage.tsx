@@ -106,6 +106,7 @@ const ProgramacaoPage = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 animate-in fade-in slide-in-from-bottom duration-500">
               {programasDoDia.map(prog => {
                 const isAoVivo = atual?.programa.id === prog.id;
+                const fotoDoPrograma = Boolean(prog.foto);
                 const foto = prog.foto || getLocutorFoto(prog.locutorId);
                 const imgIndex = images.findIndex(img => img.src === foto);
 
@@ -114,16 +115,16 @@ const ProgramacaoPage = () => {
                     key={`${diaSelecionado}-${prog.id}`}
                     className={`group overflow-hidden rounded-xl border transition-all duration-300 hover:-translate-y-1 ${isAoVivo ? "border-red-500 shadow-lg shadow-red-500/15" : "shadow-sm"}`} style={{ backgroundColor: "var(--schedule-card-bg, hsl(var(--card)))", color: "hsl(var(--card-foreground))", borderColor: isAoVivo ? undefined : "hsl(var(--border))" }}
                   >
-                    <div className="relative flex w-full items-center justify-center overflow-hidden" style={{ backgroundColor: "var(--schedule-card-bg, hsl(var(--card)))" }}>
+                    <div className="relative aspect-square w-full overflow-hidden rounded-t-xl" style={{ backgroundColor: "var(--schedule-card-bg, hsl(var(--card)))" }}>
                       {foto ? (
                         <img
                           src={foto}
-                          alt={`Imagem do programa ${prog.nome}`}
-                          className="block h-auto max-h-[240px] w-full object-contain cursor-zoom-in"
+                          alt={fotoDoPrograma ? `Arte do programa ${prog.nome}` : `Foto do locutor ${getLocutorNome(prog.locutorId)}`}
+                          className={`block h-full w-full cursor-zoom-in ${fotoDoPrograma ? "object-contain" : "object-cover"}`}
                           onClick={() => imgIndex >= 0 && setLightboxIndex(imgIndex)}
                         />
                       ) : (
-                        <div className="flex h-[180px] w-full items-center justify-center">
+                        <div className="flex h-full w-full items-center justify-center">
                           <Radio className="h-10 w-10" style={{ color: "hsl(var(--muted-foreground))" }} />
                         </div>
                       )}
