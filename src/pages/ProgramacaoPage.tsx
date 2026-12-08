@@ -49,8 +49,17 @@ const ProgramacaoPage = () => {
     .sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
 
   return (
-    <main className="radio-programacao-page min-h-screen w-full max-w-full overflow-x-clip box-border" style={{ backgroundColor: "var(--schedule-page-bg, #ffffff)", color: "var(--text-content, hsl(var(--foreground)))" }}>
-      <div className="mx-auto box-border w-full max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+    <main className="radio-programacao-page relative isolate min-h-screen w-full max-w-full overflow-x-clip box-border" style={{ backgroundColor: "var(--schedule-page-bg, #ffffff)", color: "var(--text-content, hsl(var(--foreground)))" }}>
+      <div className="schedule-ambient" aria-hidden="true">
+        <span className="schedule-ambient__orb schedule-ambient__orb--one" />
+        <span className="schedule-ambient__orb schedule-ambient__orb--two" />
+        <span className="schedule-ambient__ring schedule-ambient__ring--one" />
+        <span className="schedule-ambient__ring schedule-ambient__ring--two" />
+        <span className="schedule-ambient__equalizer"><i /><i /><i /><i /><i /><i /><i /></span>
+        <span className="schedule-ambient__spark schedule-ambient__spark--one" />
+        <span className="schedule-ambient__spark schedule-ambient__spark--two" />
+      </div>
+      <div className="relative z-10 mx-auto box-border w-full max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
         <header className="mb-10 flex flex-col gap-6 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex items-start gap-4 sm:gap-5">
             <Link to="/" aria-label="Voltar ao início" className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors hover:opacity-75 sm:h-12 sm:w-12" style={{ backgroundColor: "var(--schedule-card-bg, #252b36)", borderColor: "hsl(var(--border))", color: "var(--schedule-title-color, #ffffff)" }}>
