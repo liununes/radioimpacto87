@@ -48,12 +48,12 @@ const ProgramacaoPage = () => {
   return (
     <div className="radio-programacao-page min-h-screen w-full max-w-full overflow-x-clip box-border" style={{ backgroundColor: "var(--schedule-page-bg, #f1f2f5)", color: "var(--text-content, hsl(var(--foreground)))" }}><div className="mx-auto box-border w-full max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
       <div className="flex items-center gap-6 mb-16">
-        <Link to="/" className="w-12 h-12 rounded-full border shadow-md flex items-center justify-center transition-all group" style={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))", color: "var(--schedule-title-color, #ffffff)" }}>
+        <Link to="/" className="w-12 h-12 rounded-full border shadow-md flex items-center justify-center transition-all group" style={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))", color: "var(--text-title, hsl(var(--foreground)))" }}>
           <ArrowLeft className="w-6 h-6 text-primary group-hover:-translate-x-1 transition-transform" />
         </Link>
         <div>
           <span className="font-black uppercase tracking-[0.5em] text-[10px] mb-2 block" style={{ color: 'var(--schedule-muted-color, #cbd5e1)' }}>HORÁRIOS</span>
-          <h1 className="text-4xl md:text-5xl font-black tracking-tighter uppercase leading-none" style={{ color: 'var(--schedule-title-color, #ffffff)' }}>Nossa <span className="underline decoration-yellow-400" style={{ color: 'var(--schedule-time-color, #ffed32)' }}>Programação</span></h1>
+          <h1 className="text-4xl md:text-5xl font-black tracking-tighter uppercase leading-none" style={{ color: 'var(--schedule-heading-color, #002e5d)' }}>Nossa <span className="underline decoration-yellow-400" style={{ color: 'var(--schedule-time-color, #ffed32)' }}>Programação</span></h1>
         </div>
       </div>
 
@@ -89,7 +89,7 @@ const ProgramacaoPage = () => {
           </div>
 
           <div className="flex items-center justify-between gap-4">
-            <h2 className="text-2xl font-black uppercase tracking-tighter" style={{ color: 'var(--schedule-title-color, #ffffff)' }}>
+            <h2 className="text-2xl font-black uppercase tracking-tighter" style={{ color: 'var(--schedule-heading-color, #002e5d)' }}>
               {DIAS_COMPLETOS[diaSelecionado]}
             </h2>
             <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--schedule-muted-color, #cbd5e1)" }}>
