@@ -5,7 +5,6 @@ import PhotoLightbox from "@/components/PhotoLightbox";
 import { Link } from "react-router-dom";
 
 const DIAS_COMPLETOS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
-const DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
 const ProgramacaoPage = () => {
   const [programas, setProgramas] = useState<Programa[]>([]);
@@ -13,6 +12,7 @@ const ProgramacaoPage = () => {
   const [atual, setAtual] = useState<{ programa: Programa; locutor: Locutor } | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
+  const [diaSelecionado, setDiaSelecionado] = useState(() => new Date().getDay());
 
   useEffect(() => {
     const fetchData = async () => {
@@ -22,6 +22,11 @@ const ProgramacaoPage = () => {
         getProgramaAtual()
       ]);
       setProgramas(progs);
+      const diaHoje = new Date().getDay();
+      if (!progs.some(p => p.diasSemana.includes(diaHoje))) {
+        const primeiroDia = Array.from({ length: 7 }, (_, i) => i).find(d => progs.some(p => p.diasSemana.includes(d)));
+        if (primeiroDia !== undefined) setDiaSelecionado(primeiroDia);
+      }
       setLocutores(locs);
       setAtual(current);
       setLoading(false);
@@ -37,14 +42,9 @@ const ProgramacaoPage = () => {
     .map(p => ({ src: p.foto || getLocutorFoto(p.locutorId), alt: p.nome }))
     .filter(img => img.src);
 
-  // Group programs by day
-  const programasPorDia: Record<number, typeof programas> = {};
-  for (let d = 0; d < 7; d++) {
-    const progsNoDia = programas.filter(p => p.diasSemana.includes(d));
-    if (progsNoDia.length > 0) {
-      programasPorDia[d] = progsNoDia.sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
-    }
-  }
+  const programasDoDia = programas
+    .filter(p => p.diasSemana.includes(diaSelecionado))
+    .sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
 
   return (
     <div className="radio-programacao-page container mx-auto px-6 py-12">
@@ -64,68 +64,92 @@ const ProgramacaoPage = () => {
           <p className="text-xl font-bold text-gray-400 uppercase tracking-widest">Sintonizando a grade...</p>
         </div>
       ) : (
-        <div className="space-y-20">
-          <div className="grid grid-cols-1 gap-16">
-            {Object.entries(programasPorDia).map(([dia, progs]) => (
-              <div key={dia} className="animate-in fade-in slide-in-from-bottom duration-700">
-                <div className="flex items-center gap-4 mb-10">
-                  <h2 className="text-2xl font-black uppercase tracking-tighter shrink-0" style={{ color: 'var(--text-title)' }}>
-                    {DIAS_COMPLETOS[Number(dia)]}
-                  </h2>
-                  <div className="h-0.5 w-full bg-gray-100" />
-                </div>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                  {progs.map(prog => {
-                    const isAoVivo = atual?.programa.id === prog.id;
-                    const foto = prog.foto || getLocutorFoto(prog.locutorId);
-                    const imgIndex = images.findIndex(img => img.src === foto);
+        <div className="space-y-8">
+          <div className="border-b border-gray-200 dark:border-white/10">
+            <div className="flex items-center gap-2 overflow-x-auto pb-3 -mb-px" role="tablist" aria-label="Dias da semana">
+              {DIAS_COMPLETOS.map((dia, index) => {
+                const quantidade = programas.filter(p => p.diasSemana.includes(index)).length;
+                const selecionado = diaSelecionado === index;
+                return (
+                  <button
+                    key={dia}
+                    type="button"
+                    role="tab"
+                    aria-selected={selecionado}
+                    onClick={() => setDiaSelecionado(index)}
+                    className={`shrink-0 min-w-[104px] px-5 py-3 rounded-t-xl border-b-4 text-sm font-black uppercase tracking-wide transition-all ${selecionado ? "border-[var(--clube-yellow)] bg-primary text-white shadow-md" : "border-transparent bg-gray-100 dark:bg-white/5 text-gray-500 hover:bg-gray-200 dark:hover:bg-white/10"}`}
+                  >
+                    <span className="block">{dia}</span>
+                    <span className={`block text-[10px] mt-1 ${selecionado ? "text-white/70" : "opacity-60"}`}>
+                      {quantidade} {quantidade === 1 ? "programa" : "programas"}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-                    return (
-                      <div
-                        key={`${dia}-${prog.id}`}
-                        className={`group relative aspect-square rounded-[2.5rem] overflow-hidden border-4 ${isAoVivo ? "border-accent shadow-2xl shadow-accent/20" : "border-white shadow-xl"} transition-all duration-500 hover:-translate-y-2`}
-                      >
-                        {foto ? (
-                          <img
-                            src={foto}
-                            alt={prog.nome}
-                            className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
-                            onClick={() => imgIndex >= 0 && setLightboxIndex(imgIndex)}
-                          />
-                        ) : (
-                          <div className="absolute inset-0 bg-gray-100 flex items-center justify-center">
-                            <Radio className="w-16 h-16 text-gray-200" />
-                          </div>
-                        )}
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-2xl font-black uppercase tracking-tighter" style={{ color: 'var(--text-title)' }}>
+              {DIAS_COMPLETOS[diaSelecionado]}
+            </h2>
+            <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+              {programasDoDia.length} {programasDoDia.length === 1 ? "programa" : "programas"}
+            </span>
+          </div>
 
-                        <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/20 to-transparent opacity-90" />
+          {programasDoDia.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-gray-300 dark:border-white/15 p-12 text-center">
+              <Radio className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+              <p className="font-bold text-gray-500">Não há programas cadastrados para {DIAS_COMPLETOS[diaSelecionado]}.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 animate-in fade-in slide-in-from-bottom duration-500">
+              {programasDoDia.map(prog => {
+                const isAoVivo = atual?.programa.id === prog.id;
+                const foto = prog.foto || getLocutorFoto(prog.locutorId);
+                const imgIndex = images.findIndex(img => img.src === foto);
 
-                        <div className="absolute inset-0 p-8 flex flex-col justify-end">
-                          {isAoVivo && (
-                            <div className="absolute top-6 left-6 flex items-center gap-2 bg-accent text-white text-[10px] font-black px-3 py-1 rounded-full animate-pulse shadow-lg">
-                              <div className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_white]" />
-                              NO AR AGORA
-                            </div>
-                          )}
+                return (
+                  <div
+                    key={`${diaSelecionado}-${prog.id}`}
+                    className={`group relative aspect-square rounded-[2.5rem] overflow-hidden border-4 ${isAoVivo ? "border-accent shadow-2xl shadow-accent/20" : "border-white shadow-xl"} transition-all duration-500 hover:-translate-y-2`}
+                  >
+                    {foto ? (
+                      <img
+                        src={foto}
+                        alt={prog.nome}
+                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                        onClick={() => imgIndex >= 0 && setLightboxIndex(imgIndex)}
+                      />
+                    ) : (
+                      <div className="absolute inset-0 bg-gray-100 flex items-center justify-center">
+                        <Radio className="w-16 h-16 text-gray-200" />
+                      </div>
+                    )}
 
-                          <div className="space-y-2">
-                            <span className="text-[9px] font-black text-accent uppercase tracking-widest block">{getLocutorNome(prog.locutorId)}</span>
-                            <h3 className="font-black text-white text-xl md:text-2xl leading-tight group-hover:text-accent transition-colors uppercase tracking-tight">{prog.nome}</h3>
-                            
-                            <div className="flex items-center gap-2 pt-2 text-sm text-[var(--clube-yellow)] font-bold">
-                              <Clock className="w-4 h-4" />
-                              {prog.horaInicio} - {prog.horaFim}
-                            </div>
-                          </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/20 to-transparent opacity-90" />
+                    <div className="absolute inset-0 p-8 flex flex-col justify-end">
+                      {isAoVivo && (
+                        <div className="absolute top-6 left-6 flex items-center gap-2 bg-accent text-white text-[10px] font-black px-3 py-1 rounded-full animate-pulse shadow-lg">
+                          <div className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_white]" />
+                          NO AR AGORA
+                        </div>
+                      )}
+                      <div className="space-y-2">
+                        <span className="text-[9px] font-black text-accent uppercase tracking-widest block">{getLocutorNome(prog.locutorId)}</span>
+                        <h3 className="font-black text-white text-xl md:text-2xl leading-tight group-hover:text-accent transition-colors uppercase tracking-tight">{prog.nome}</h3>
+                        <div className="flex items-center gap-2 pt-2 text-sm text-[var(--clube-yellow)] font-bold">
+                          <Clock className="w-4 h-4" />
+                          {prog.horaInicio} - {prog.horaFim}
                         </div>
                       </div>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 
