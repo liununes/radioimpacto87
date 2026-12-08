@@ -46,7 +46,7 @@ const ProgramacaoPage = () => {
     .sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
 
   return (
-    <div className="radio-programacao-page min-h-screen w-full max-w-full overflow-x-clip box-border" style={{ backgroundColor: "transparent", color: "var(--text-content, hsl(var(--foreground)))" }}><div className="mx-auto box-border w-full max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+    <div className="radio-programacao-page min-h-screen w-full max-w-full overflow-x-clip box-border" style={{ backgroundColor: "var(--schedule-page-bg, #f1f2f5)", color: "var(--text-content, hsl(var(--foreground)))" }}><div className="mx-auto box-border w-full max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
       <div className="flex items-center gap-6 mb-16">
         <Link to="/" className="w-12 h-12 rounded-full border shadow-md flex items-center justify-center transition-all group" style={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))", color: "var(--text-title, hsl(var(--foreground)))" }}>
           <ArrowLeft className="w-6 h-6 text-primary group-hover:-translate-x-1 transition-transform" />
@@ -112,9 +112,9 @@ const ProgramacaoPage = () => {
                 return (
                   <article
                     key={`${diaSelecionado}-${prog.id}`}
-                    className={`group overflow-hidden rounded-xl border transition-all duration-300 hover:-translate-y-1 ${isAoVivo ? "border-red-500 shadow-lg shadow-red-500/15" : "shadow-sm"}`} style={{ backgroundColor: "hsl(var(--card))", color: "hsl(var(--card-foreground))", borderColor: isAoVivo ? undefined : "hsl(var(--border))" }}
+                    className={`group overflow-hidden rounded-xl border transition-all duration-300 hover:-translate-y-1 ${isAoVivo ? "border-red-500 shadow-lg shadow-red-500/15" : "shadow-sm"}`} style={{ backgroundColor: "var(--schedule-card-bg, hsl(var(--card)))", color: "hsl(var(--card-foreground))", borderColor: isAoVivo ? undefined : "hsl(var(--border))" }}
                   >
-                    <div className="relative flex w-full items-center justify-center overflow-hidden" style={{ backgroundColor: "hsl(var(--card))" }}>
+                    <div className="relative flex w-full items-center justify-center overflow-hidden" style={{ backgroundColor: "var(--schedule-card-bg, hsl(var(--card)))" }}>
                       {foto ? (
                         <img
                           src={foto}
