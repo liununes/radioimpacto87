@@ -450,6 +450,45 @@ const AdminAparencia = () => {
         <TabsContent value="layout" className="space-y-8 animate-in fade-in zoom-in-95 duration-500">
            <Card className="rounded-xl border border-border shadow-sm bg-card text-card-foreground">
              <CardHeader className="p-6 border-b border-border/50">
+               <CardTitle className="text-base font-bold text-foreground">Elementos animados do site público</CardTitle>
+               <CardDescription className="text-sm">Controle os elementos radiofônicos que aparecem nas páginas públicas: início, programação e player. Essas configurações não alteram o painel administrativo.</CardDescription>
+             </CardHeader>
+             <CardContent className="p-6 space-y-6">
+               <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-4">
+                 <div>
+                   <Label className="text-sm font-semibold">Ativar elementos animados</Label>
+                   <p className="mt-1 text-xs text-muted-foreground">Exibe discos, ondas de transmissão, equalizadores e notas musicais.</p>
+                 </div>
+                 <Switch checked={theme.radioAtmosphereEnabled !== false} onCheckedChange={value => updateField("radioAtmosphereEnabled", value)} />
+               </div>
+               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                 <div className="space-y-3">
+                   <Label className="text-xs font-semibold">Cor principal dos elementos</Label>
+                   <div className="flex items-center gap-3">
+                     <input type="color" value={theme.radioAtmosphereBlue || "#0757a6"} onChange={e => updateField("radioAtmosphereBlue", e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
+                     <span className="text-xs font-mono text-muted-foreground">{theme.radioAtmosphereBlue || "#0757a6"}</span>
+                   </div>
+                 </div>
+                 <div className="space-y-3">
+                   <Label className="text-xs font-semibold">Cor de destaque</Label>
+                   <div className="flex items-center gap-3">
+                     <input type="color" value={theme.radioAtmosphereYellow || "#e5bd20"} onChange={e => updateField("radioAtmosphereYellow", e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
+                     <span className="text-xs font-mono text-muted-foreground">{theme.radioAtmosphereYellow || "#e5bd20"}</span>
+                   </div>
+                 </div>
+               </div>
+               <div className="space-y-3">
+                 <div className="flex items-center justify-between gap-3">
+                   <Label className="text-xs font-semibold">Intensidade visual</Label>
+                   <span className="text-sm font-bold tabular-nums text-foreground">{theme.radioAtmosphereIntensity ?? 88}%</span>
+                 </div>
+                 <input type="range" min="10" max="100" step="5" value={theme.radioAtmosphereIntensity ?? 88} onChange={e => updateField("radioAtmosphereIntensity", Number(e.target.value))} disabled={theme.radioAtmosphereEnabled === false} className="w-full accent-primary disabled:opacity-40" />
+                 <div className="flex justify-between text-[11px] text-muted-foreground"><span>Discreto</span><span>Mais destacado</span></div>
+               </div>
+             </CardContent>
+           </Card>
+           <Card className="rounded-xl border border-border shadow-sm bg-card text-card-foreground">
+             <CardHeader className="p-6 border-b border-border/50">
                <CardTitle className="text-base font-bold text-foreground">Cores da página de Programação</CardTitle>
                <CardDescription className="text-sm">Altere separadamente o fundo geral da página e o fundo dos cartões dos programas. Depois clique em Publicar Mudanças.</CardDescription>
              </CardHeader>
