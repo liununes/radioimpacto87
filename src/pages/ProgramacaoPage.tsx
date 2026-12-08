@@ -6,6 +6,8 @@ import { Link } from "react-router-dom";
 
 const DIAS_COMPLETOS = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
 
+const formatarHorario = (horario: string) => horario?.slice(0, 5) || "";
+
 const ProgramacaoPage = () => {
   const [programas, setProgramas] = useState<Programa[]>([]);
   const [locutores, setLocutores] = useState<Locutor[]>([]);
@@ -137,7 +139,7 @@ const ProgramacaoPage = () => {
                         </div>
                         <div className="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-5">
                           <span className="mb-2 flex items-center gap-2 text-[10px] font-black uppercase tracking-widest" style={{ color: "var(--schedule-time-color, #ffed32)" }}>
-                            <Clock className="h-3.5 w-3.5" /> {prog.horaInicio} – {prog.horaFim}
+                            <Clock className="h-3.5 w-3.5" /> {formatarHorario(prog.horaInicio)} – {formatarHorario(prog.horaFim)}
                           </span>
                           <h3 className="text-base font-extrabold uppercase leading-snug sm:text-lg" style={{ color: "var(--schedule-title-color, #ffffff)" }}>{prog.nome}</h3>
                           <p className="mt-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--schedule-text-color, #f1f5f9)" }}>{getLocutorNome(prog.locutorId)}</p>
