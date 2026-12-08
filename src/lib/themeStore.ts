@@ -153,6 +153,14 @@ export interface ThemeConfig {
   playerLiveBorderColor?: string;
   playerLiveBorderSize?: string;
   showPlayerLiveBorder?: boolean;
+  // Standalone player page colors
+  playerPageBg?: string;
+  playerPageText?: string;
+  playerPageMuted?: string;
+  playerPageAccent?: string;
+  playerPageButtonBg?: string;
+  playerPageButtonText?: string;
+  playerPageArtworkBg?: string;
   // News / Plantão Colors
   plantaoTitleColor?: string;
   plantaoSubtitleColor?: string;
@@ -291,6 +299,13 @@ export const DEFAULT_THEME: ThemeConfig = {
   playerLiveBorderColor: "#ffffff",
   playerLiveBorderSize: "8px",
   showPlayerLiveBorder: true,
+  playerPageBg: "#06172b",
+  playerPageText: "#ffffff",
+  playerPageMuted: "#9aa9ba",
+  playerPageAccent: "#ef4444",
+  playerPageButtonBg: "#ffffff",
+  playerPageButtonText: "#06172b",
+  playerPageArtworkBg: "#102b49",
   plantaoTitleColor: "#002e5d",
   plantaoSubtitleColor: "#002e5d",
   plantaoLineColor: "#002e5d",
