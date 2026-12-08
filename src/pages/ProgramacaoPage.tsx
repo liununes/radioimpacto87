@@ -98,8 +98,8 @@ const ProgramacaoPage = () => {
                       onClick={() => setDiaSelecionado(index)}
                       className="shrink-0 rounded-full border px-5 py-3 text-xs font-extrabold uppercase tracking-wide transition-all sm:px-6"
                       style={selecionado
-                        ? { backgroundColor: "var(--schedule-heading-color, #002e5d)", color: "#ffffff", borderColor: "var(--schedule-heading-color, #002e5d)", boxShadow: "0 5px 16px rgba(0,0,0,.12)" }
-                        : { backgroundColor: "var(--schedule-tab-bg, #252b36)", color: "var(--schedule-muted-color, #cbd5e1)", borderColor: "hsl(var(--border))" }}
+                        ? { backgroundColor: "var(--schedule-tab-selected-bg, #002e5d)", color: "var(--schedule-tab-selected-text, #ffffff)", borderColor: "var(--schedule-tab-border, #64748b)", boxShadow: "0 5px 16px rgba(0,0,0,.12)" }
+                        : { backgroundColor: "var(--schedule-tab-bg, #252b36)", color: "var(--schedule-tab-text, #cbd5e1)", borderColor: "var(--schedule-tab-border, #64748b)" }}
                     >
                       {dia}
                     </button>
