@@ -124,7 +124,7 @@ const PlayerPage = () => {
   const programImage = programaAtual?.programa?.foto || programaAtual?.locutor?.foto;
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-5 py-10 font-sans" style={{ backgroundColor: pageTheme.playerPageBg || "#06172b", color: pageTheme.playerPageText || "#ffffff" }}>
+    <main className="relative isolate min-h-screen flex items-center justify-center px-5 py-10 font-sans" style={{ backgroundColor: pageTheme.playerPageBg || "#06172b", color: pageTheme.playerPageText || "#ffffff" }}>
       <RadioAtmosphere />
       <audio ref={audioRef} preload="none" />
       <section className="relative z-10 w-full max-w-sm flex flex-col items-center text-center">
