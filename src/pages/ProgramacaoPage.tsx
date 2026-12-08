@@ -46,7 +46,7 @@ const ProgramacaoPage = () => {
     .sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
 
   return (
-    <div className="radio-programacao-page min-h-screen w-full max-w-full overflow-x-clip box-border" style={{ backgroundColor: "var(--schedule-page-bg, #f1f2f5)", color: "var(--text-content, hsl(var(--foreground)))" }}><div className="mx-auto box-border w-full max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+    <div className="radio-programacao-page min-h-screen w-full max-w-full overflow-x-clip box-border" style={{ backgroundColor: "var(--schedule-page-bg, #ffffff)", color: "var(--text-content, hsl(var(--foreground)))" }}><div className="mx-auto box-border w-full max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
       <div className="flex items-center gap-6 mb-16">
         <Link to="/" className="w-12 h-12 rounded-full border shadow-md flex items-center justify-center transition-all group" style={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))", color: "var(--text-title, hsl(var(--foreground)))" }}>
           <ArrowLeft className="w-6 h-6 text-primary group-hover:-translate-x-1 transition-transform" />
@@ -76,12 +76,9 @@ const ProgramacaoPage = () => {
                     role="tab"
                     aria-selected={selecionado}
                     onClick={() => setDiaSelecionado(index)}
-                    className="shrink-0 min-w-[104px] px-5 py-3 rounded-t-xl border-b-4 text-sm font-black uppercase tracking-wide transition-all" style={selecionado ? { backgroundColor: "hsl(var(--primary))", color: "hsl(var(--primary-foreground))", borderColor: "var(--clube-yellow)", boxShadow: "0 4px 12px rgba(0,0,0,.10)" } : { backgroundColor: "hsl(var(--muted))", color: "var(--schedule-muted-color, #cbd5e1)", borderColor: "transparent" }}
+                    className="shrink-0 min-w-[104px] px-5 py-3 rounded-t-xl border-b-4 text-sm font-black uppercase tracking-wide transition-all" style={selecionado ? { backgroundColor: "hsl(var(--primary))", color: "hsl(var(--primary-foreground))", borderColor: "var(--clube-yellow)", boxShadow: "0 4px 12px rgba(0,0,0,.10)" } : { backgroundColor: "var(--schedule-tab-bg, #252b36)", color: "var(--schedule-muted-color, #cbd5e1)", borderColor: "transparent" }}
                   >
                     <span className="block">{dia}</span>
-                    <span className="block text-[10px] mt-1" style={{ opacity: selecionado ? 0.78 : 0.72 }}>
-                      {quantidade} {quantidade === 1 ? "programa" : "programas"}
-                    </span>
                   </button>
                 );
               })}
