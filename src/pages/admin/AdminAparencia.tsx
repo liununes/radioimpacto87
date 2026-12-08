@@ -136,39 +136,19 @@ const AdminAparencia = () => {
       </div>
 
       <Tabs value={activeTab} onValueChange={onTabChange} className="space-y-8">
-        <div className="flex flex-col items-center sm:items-start gap-4">
-           <TabsList className="bg-muted p-1 rounded-xl gap-1 flex-wrap max-w-full justify-start overflow-x-auto">
-            {(isSuperAdmin || hasPermission('aparencia_visual')) && (
-                <TabsTrigger value="visual" className="rounded-lg px-4 py-2.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm font-semibold text-sm transition-all whitespace-nowrap">
-                  <Palette className="w-4 h-4 mr-2" /> Identidade Visual
-                </TabsTrigger>
-            )}
-            {(isSuperAdmin || hasPermission('aparencia_textos')) && (
-                <TabsTrigger value="textos" className="rounded-lg px-4 py-2.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm font-semibold text-sm transition-all whitespace-nowrap">
-                  <Type className="w-4 h-4 mr-2" /> Texto & Cores
-                </TabsTrigger>
-            )}
-            {(isSuperAdmin || hasPermission('aparencia_menus')) && (
-                <TabsTrigger value="menus" className="rounded-lg px-4 py-2.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm font-semibold text-sm transition-all whitespace-nowrap">
-                  <ExternalLink className="w-4 h-4 mr-2" /> Menu do Site
-                </TabsTrigger>
-            )}
-            {(isSuperAdmin || hasPermission('aparencia_layout')) && (
-                <TabsTrigger value="layout" className="rounded-lg px-4 py-2.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm font-semibold text-sm transition-all whitespace-nowrap">
-                  <Layout className="w-4 h-4 mr-2" /> Design do Site
-                </TabsTrigger>
-            )}
-            {(isSuperAdmin || hasPermission('visibilidade')) && (
-                <TabsTrigger value="visibilidade" className="rounded-lg px-4 py-2.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm font-semibold text-sm transition-all whitespace-nowrap">
-                  <Eye className="w-4 h-4 mr-2" /> Visibilidade
-                </TabsTrigger>
-            )}
-            {isSuperAdmin && (
-                <TabsTrigger value="whitelabel" className="rounded-lg px-4 py-2.5 data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm font-semibold text-sm transition-all whitespace-nowrap">
-                  <Settings className="w-4 h-4 mr-2" /> White Label
-                </TabsTrigger>
-            )}
-           </TabsList>
+        <div className="rounded-2xl p-4 sm:p-5 space-y-3" style={{ background: theme.adminSettingsBg || "#f1f5f9" }}>
+          <div>
+            <h3 className="text-sm font-bold" style={{ color: theme.adminSettingsTitleColor || "#002e5d" }}>Áreas de personalização</h3>
+            <p className="text-xs mt-1" style={{ color: theme.adminSettingsDescriptionColor || "#64748b" }}>Selecione uma área para configurar o site.</p>
+          </div>
+          <TabsList className="h-auto w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 bg-transparent p-0">
+            {(isSuperAdmin || hasPermission('aparencia_visual')) && <TabsTrigger value="visual" className="h-auto min-h-[88px] justify-start whitespace-normal rounded-xl border p-4 text-left shadow-sm transition-all data-[state=active]:shadow-md data-[state=active]:ring-2 data-[state=active]:ring-offset-1" style={{ background: activeTab === "visual" ? (theme.adminSettingsActiveBg || "#002e5d") : (theme.adminSettingsCardBg || "#ffffff"), color: activeTab === "visual" ? (theme.adminSettingsActiveText || "#ffffff") : (theme.adminSettingsTitleColor || "#002e5d"), borderColor: theme.adminSettingsCardBorder || "#dbe3ee" }}><span className="flex items-start gap-3"><Palette className="w-5 h-5 shrink-0 mt-0.5" style={{ color: activeTab === "visual" ? (theme.adminSettingsActiveText || "#ffffff") : (theme.adminSettingsIconColor || "#d6a900") }} /><span className="flex flex-col gap-1"><span className="font-bold text-sm">Identidade Visual</span><span className="text-xs font-normal opacity-75">Logotipo, marca e elementos de identidade</span></span></span></TabsTrigger>}
+            {(isSuperAdmin || hasPermission('aparencia_textos')) && <TabsTrigger value="textos" className="h-auto min-h-[88px] justify-start whitespace-normal rounded-xl border p-4 text-left shadow-sm transition-all data-[state=active]:shadow-md data-[state=active]:ring-2 data-[state=active]:ring-offset-1" style={{ background: activeTab === "textos" ? (theme.adminSettingsActiveBg || "#002e5d") : (theme.adminSettingsCardBg || "#ffffff"), color: activeTab === "textos" ? (theme.adminSettingsActiveText || "#ffffff") : (theme.adminSettingsTitleColor || "#002e5d"), borderColor: theme.adminSettingsCardBorder || "#dbe3ee" }}><span className="flex items-start gap-3"><Type className="w-5 h-5 shrink-0 mt-0.5" style={{ color: activeTab === "textos" ? (theme.adminSettingsActiveText || "#ffffff") : (theme.adminSettingsIconColor || "#d6a900") }} /><span className="flex flex-col gap-1"><span className="font-bold text-sm">Textos e Cores</span><span className="text-xs font-normal opacity-75">Tipografia e cores dos conteúdos</span></span></span></TabsTrigger>}
+            {(isSuperAdmin || hasPermission('aparencia_menus')) && <TabsTrigger value="menus" className="h-auto min-h-[88px] justify-start whitespace-normal rounded-xl border p-4 text-left shadow-sm transition-all data-[state=active]:shadow-md data-[state=active]:ring-2 data-[state=active]:ring-offset-1" style={{ background: activeTab === "menus" ? (theme.adminSettingsActiveBg || "#002e5d") : (theme.adminSettingsCardBg || "#ffffff"), color: activeTab === "menus" ? (theme.adminSettingsActiveText || "#ffffff") : (theme.adminSettingsTitleColor || "#002e5d"), borderColor: theme.adminSettingsCardBorder || "#dbe3ee" }}><span className="flex items-start gap-3"><ExternalLink className="w-5 h-5 shrink-0 mt-0.5" style={{ color: activeTab === "menus" ? (theme.adminSettingsActiveText || "#ffffff") : (theme.adminSettingsIconColor || "#d6a900") }} /><span className="flex flex-col gap-1"><span className="font-bold text-sm">Menu do Site</span><span className="text-xs font-normal opacity-75">Links e navegação principal</span></span></span></TabsTrigger>}
+            {(isSuperAdmin || hasPermission('aparencia_layout')) && <TabsTrigger value="layout" className="h-auto min-h-[88px] justify-start whitespace-normal rounded-xl border p-4 text-left shadow-sm transition-all data-[state=active]:shadow-md data-[state=active]:ring-2 data-[state=active]:ring-offset-1" style={{ background: activeTab === "layout" ? (theme.adminSettingsActiveBg || "#002e5d") : (theme.adminSettingsCardBg || "#ffffff"), color: activeTab === "layout" ? (theme.adminSettingsActiveText || "#ffffff") : (theme.adminSettingsTitleColor || "#002e5d"), borderColor: theme.adminSettingsCardBorder || "#dbe3ee" }}><span className="flex items-start gap-3"><Layout className="w-5 h-5 shrink-0 mt-0.5" style={{ color: activeTab === "layout" ? (theme.adminSettingsActiveText || "#ffffff") : (theme.adminSettingsIconColor || "#d6a900") }} /><span className="flex flex-col gap-1"><span className="font-bold text-sm">Design do Site</span><span className="text-xs font-normal opacity-75">Fundos, cartões e elementos visuais</span></span></span></TabsTrigger>}
+            {(isSuperAdmin || hasPermission('visibilidade')) && <TabsTrigger value="visibilidade" className="h-auto min-h-[88px] justify-start whitespace-normal rounded-xl border p-4 text-left shadow-sm transition-all data-[state=active]:shadow-md data-[state=active]:ring-2 data-[state=active]:ring-offset-1" style={{ background: activeTab === "visibilidade" ? (theme.adminSettingsActiveBg || "#002e5d") : (theme.adminSettingsCardBg || "#ffffff"), color: activeTab === "visibilidade" ? (theme.adminSettingsActiveText || "#ffffff") : (theme.adminSettingsTitleColor || "#002e5d"), borderColor: theme.adminSettingsCardBorder || "#dbe3ee" }}><span className="flex items-start gap-3"><Eye className="w-5 h-5 shrink-0 mt-0.5" style={{ color: activeTab === "visibilidade" ? (theme.adminSettingsActiveText || "#ffffff") : (theme.adminSettingsIconColor || "#d6a900") }} /><span className="flex flex-col gap-1"><span className="font-bold text-sm">Visibilidade</span><span className="text-xs font-normal opacity-75">Controle do que aparece no site</span></span></span></TabsTrigger>}
+            {isSuperAdmin && <TabsTrigger value="whitelabel" className="h-auto min-h-[88px] justify-start whitespace-normal rounded-xl border p-4 text-left shadow-sm transition-all data-[state=active]:shadow-md data-[state=active]:ring-2 data-[state=active]:ring-offset-1" style={{ background: activeTab === "whitelabel" ? (theme.adminSettingsActiveBg || "#002e5d") : (theme.adminSettingsCardBg || "#ffffff"), color: activeTab === "whitelabel" ? (theme.adminSettingsActiveText || "#ffffff") : (theme.adminSettingsTitleColor || "#002e5d"), borderColor: theme.adminSettingsCardBorder || "#dbe3ee" }}><span className="flex items-start gap-3"><Settings className="w-5 h-5 shrink-0 mt-0.5" style={{ color: activeTab === "whitelabel" ? (theme.adminSettingsActiveText || "#ffffff") : (theme.adminSettingsIconColor || "#d6a900") }} /><span className="flex flex-col gap-1"><span className="font-bold text-sm">White Label</span><span className="text-xs font-normal opacity-75">Personalização avançada da marca</span></span></span></TabsTrigger>}
+          </TabsList>
         </div>
 
         {/* --- IDENTIDADE VISUAL TAB --- */}
@@ -738,6 +718,32 @@ const AdminAparencia = () => {
                  <CardDescription className="text-sm mt-1">Configure as cores do ambiente administrativo</CardDescription>
                </CardHeader>
                <CardContent className="p-8 space-y-12">
+                  <section className="space-y-5">
+                    <div><h3 className="text-sm font-bold text-foreground">Aparência do menu de configurações</h3><p className="text-xs text-muted-foreground mt-1">Todas estas opções controlam os cartões de navegação exibidos nesta tela.</p></div>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+                      {[
+                        ["Fundo da área","adminSettingsBg","#f1f5f9"],
+                        ["Fundo dos cartões","adminSettingsCardBg","#ffffff"],
+                        ["Borda dos cartões","adminSettingsCardBorder","#dbe3ee"],
+                        ["Título e nomes","adminSettingsTitleColor","#002e5d"],
+                        ["Descrições","adminSettingsDescriptionColor","#64748b"],
+                        ["Ícones","adminSettingsIconColor","#d6a900"],
+                        ["Fundo selecionado","adminSettingsActiveBg","#002e5d"],
+                        ["Texto selecionado","adminSettingsActiveText","#ffffff"],
+                      ].map(([label, field, fallback]) => (
+                        <div className="space-y-2" key={field}>
+                          <Label className="text-xs font-semibold">{label}</Label>
+                          <input type="color" aria-label={label} value={(theme as any)[field] || fallback} onChange={e => updateField(field as keyof ThemeConfig, e.target.value)} className="w-full h-11 rounded-lg cursor-pointer border p-1" />
+                        </div>
+                      ))}
+                    </div>
+                    <div className="rounded-xl p-4" style={{ background: theme.adminSettingsBg || "#f1f5f9" }}>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="rounded-lg border p-3" style={{ background: theme.adminSettingsCardBg || "#fff", borderColor: theme.adminSettingsCardBorder || "#dbe3ee", color: theme.adminSettingsTitleColor || "#002e5d" }}><Palette className="w-5 h-5 mb-2" style={{ color: theme.adminSettingsIconColor || "#d6a900" }}/><strong className="text-xs block">Cartão normal</strong><span className="text-[10px]" style={{ color: theme.adminSettingsDescriptionColor || "#64748b" }}>Descrição da seção</span></div>
+                        <div className="rounded-lg border p-3" style={{ background: theme.adminSettingsActiveBg || "#002e5d", borderColor: theme.adminSettingsCardBorder || "#dbe3ee", color: theme.adminSettingsActiveText || "#fff" }}><Palette className="w-5 h-5 mb-2"/><strong className="text-xs block">Cartão selecionado</strong><span className="text-[10px] opacity-75">Prévia do estado ativo</span></div>
+                      </div>
+                    </div>
+                  </section>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
                      <div className="space-y-4">
                         <Label className="text-[9px] font-black uppercase text-gray-400 text-center block">Fundo Sidebar</Label>
