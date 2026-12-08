@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Radio, Clock, ArrowLeft } from "lucide-react";
+import { Radio, ArrowLeft } from "lucide-react";
 import { getProgramas, getLocutores, getProgramaAtual, type Programa, type Locutor } from "@/lib/radioStore";
 import PhotoLightbox from "@/components/PhotoLightbox";
 import { Link } from "react-router-dom";
@@ -34,9 +34,7 @@ const ProgramacaoPage = () => {
     fetchData();
   }, []);
 
-  const getLocutorNome = (id: string) => locutores.find(l => l.id === id)?.nome || "—";
   const getLocutorFoto = (id: string) => locutores.find(l => l.id === id)?.foto || "";
-  const getLocutorBio = (id: string) => locutores.find(l => l.id === id)?.bio || "";
 
   const images = programas
     .map(p => ({ src: p.foto || getLocutorFoto(p.locutorId), alt: p.nome }))
@@ -104,7 +102,7 @@ const ProgramacaoPage = () => {
               <p className="font-bold text-gray-500">Não há programas cadastrados para {DIAS_COMPLETOS[diaSelecionado]}.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 animate-in fade-in slide-in-from-bottom duration-500">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 animate-in fade-in slide-in-from-bottom duration-500">
               {programasDoDia.map(prog => {
                 const isAoVivo = atual?.programa.id === prog.id;
                 const foto = prog.foto || getLocutorFoto(prog.locutorId);
@@ -113,18 +111,18 @@ const ProgramacaoPage = () => {
                 return (
                   <article
                     key={`${diaSelecionado}-${prog.id}`}
-                    className={`group overflow-hidden rounded-2xl border bg-card transition-all duration-300 hover:-translate-y-1 ${isAoVivo ? "border-accent shadow-lg shadow-accent/15" : "border-border shadow-sm"}`}
+                    className={`group relative overflow-hidden rounded-xl border bg-black transition-all duration-300 hover:-translate-y-1 ${isAoVivo ? "border-red-500 shadow-lg shadow-red-500/15" : "border-border shadow-sm"}`}
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+                    <div className="relative aspect-[3/4] w-full bg-black">
                       {foto ? (
                         <img
                           src={foto}
-                          alt={`Foto do programa ${prog.nome}`}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 cursor-zoom-in"
+                          alt={`Arte completa da programação: ${prog.nome}`}
+                          className="h-full w-full object-contain cursor-zoom-in"
                           onClick={() => imgIndex >= 0 && setLightboxIndex(imgIndex)}
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center">
+                        <div className="flex h-full w-full items-center justify-center bg-muted">
                           <Radio className="h-10 w-10 text-muted-foreground/40" />
                         </div>
                       )}
@@ -134,19 +132,6 @@ const ProgramacaoPage = () => {
                           NO AR AGORA
                         </span>
                       )}
-                    </div>
-
-                    <div className="space-y-2 p-4">
-                      <p className="truncate text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                        {getLocutorNome(prog.locutorId)}
-                      </p>
-                      <h3 className="min-h-[2.75rem] text-base font-extrabold uppercase leading-snug tracking-tight" style={{ color: "var(--text-title)" }}>
-                        {prog.nome}
-                      </h3>
-                      <div className="flex items-center gap-2 border-t border-border pt-3 text-sm font-bold" style={{ color: "var(--text-detail)" }}>
-                        <Clock className="h-4 w-4 shrink-0" />
-                        <span>{prog.horaInicio} - {prog.horaFim}</span>
-                      </div>
                     </div>
                   </article>
                 );
