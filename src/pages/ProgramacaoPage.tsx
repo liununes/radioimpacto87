@@ -104,7 +104,7 @@ const ProgramacaoPage = () => {
               <p className="font-bold text-gray-500">Não há programas cadastrados para {DIAS_COMPLETOS[diaSelecionado]}.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 animate-in fade-in slide-in-from-bottom duration-500">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 animate-in fade-in slide-in-from-bottom duration-500">
               {programasDoDia.map(prog => {
                 const isAoVivo = atual?.programa.id === prog.id;
                 const foto = prog.foto || getLocutorFoto(prog.locutorId);
@@ -113,34 +113,34 @@ const ProgramacaoPage = () => {
                 return (
                   <div
                     key={`${diaSelecionado}-${prog.id}`}
-                    className={`group relative aspect-square rounded-[2.5rem] overflow-hidden border-4 ${isAoVivo ? "border-accent shadow-2xl shadow-accent/20" : "border-white shadow-xl"} transition-all duration-500 hover:-translate-y-2`}
+                    className={`group relative aspect-[4/3] rounded-2xl overflow-hidden border-2 ${isAoVivo ? "border-accent shadow-xl shadow-accent/20" : "border-white shadow-md"} transition-all duration-300 hover:-translate-y-1`}
                   >
                     {foto ? (
                       <img
                         src={foto}
                         alt={prog.nome}
-                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         onClick={() => imgIndex >= 0 && setLightboxIndex(imgIndex)}
                       />
                     ) : (
                       <div className="absolute inset-0 bg-gray-100 flex items-center justify-center">
-                        <Radio className="w-16 h-16 text-gray-200" />
+                        <Radio className="w-12 h-12 text-gray-200" />
                       </div>
                     )}
 
                     <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/20 to-transparent opacity-90" />
-                    <div className="absolute inset-0 p-8 flex flex-col justify-end">
+                    <div className="absolute inset-0 p-5 flex flex-col justify-end">
                       {isAoVivo && (
-                        <div className="absolute top-6 left-6 flex items-center gap-2 bg-accent text-white text-[10px] font-black px-3 py-1 rounded-full animate-pulse shadow-lg">
-                          <div className="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_white]" />
+                        <div className="absolute top-4 left-4 flex items-center gap-2 bg-accent text-white text-[9px] font-black px-2.5 py-1 rounded-full animate-pulse shadow-lg">
+                          <div className="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_8px_white]" />
                           NO AR AGORA
                         </div>
                       )}
-                      <div className="space-y-2">
-                        <span className="text-[9px] font-black text-accent uppercase tracking-widest block">{getLocutorNome(prog.locutorId)}</span>
-                        <h3 className="font-black text-white text-xl md:text-2xl leading-tight group-hover:text-accent transition-colors uppercase tracking-tight">{prog.nome}</h3>
-                        <div className="flex items-center gap-2 pt-2 text-sm text-[var(--clube-yellow)] font-bold">
-                          <Clock className="w-4 h-4" />
+                      <div className="space-y-1.5">
+                        <span className="text-[8px] font-black text-accent uppercase tracking-widest block">{getLocutorNome(prog.locutorId)}</span>
+                        <h3 className="font-black text-white text-lg leading-tight group-hover:text-accent transition-colors uppercase tracking-tight">{prog.nome}</h3>
+                        <div className="flex items-center gap-2 pt-1 text-xs text-[var(--clube-yellow)] font-bold">
+                          <Clock className="w-3.5 h-3.5" />
                           {prog.horaInicio} - {prog.horaFim}
                         </div>
                       </div>
