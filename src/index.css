@@ -2020,14 +2020,14 @@
   pointer-events: none;
   contain: strict;
   background:
-    radial-gradient(ellipse at 8% 18%, rgba(0, 83, 155, .075), transparent 35%),
-    radial-gradient(ellipse at 92% 72%, rgba(255, 213, 35, .075), transparent 32%);
+    radial-gradient(ellipse at 8% 18%, rgba(0, 83, 155, .17), transparent 35%),
+    radial-gradient(ellipse at 92% 72%, rgba(255, 213, 35, .18), transparent 32%);
 }
 .radio-global-atmosphere__grid {
   position: absolute;
   inset: 0;
-  opacity: .15;
-  background-image: linear-gradient(rgba(0, 65, 125, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 65, 125, .08) 1px, transparent 1px);
+  opacity: .34;
+  background-image: linear-gradient(rgba(0, 65, 125, .17) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 65, 125, .08) 1px, transparent 1px);
   background-size: 54px 54px;
   mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
 }
@@ -2037,7 +2037,7 @@
   width: clamp(190px, 27vw, 390px);
   aspect-ratio: 1;
   border-radius: 50%;
-  opacity: .12;
+  opacity: .27;
   background: repeating-radial-gradient(circle, #073e72 0 1px, transparent 2px 8px), radial-gradient(circle, #0b5796 0 12%, #082f55 13% 15%, #071f38 16% 100%);
   box-shadow: 0 0 0 1px rgba(0, 70, 130, .22), 0 20px 70px rgba(0, 34, 70, .12);
   animation: radio-vinyl-spin 34s linear infinite;
@@ -2055,7 +2055,7 @@
   width: clamp(130px, 18vw, 250px);
   right: -6%;
   bottom: 10%;
-  opacity: .09;
+  opacity: .21;
   animation-duration: 46s;
   animation-direction: reverse;
 }
@@ -2063,7 +2063,7 @@
   position: absolute;
   width: clamp(150px, 22vw, 310px);
   aspect-ratio: 1;
-  border: 2px solid rgba(0, 88, 164, .18);
+  border: 2px solid rgba(0, 88, 164, .42);
   border-radius: 50%;
   transform: scaleX(.72);
   animation: radio-broadcast-pulse 5.5s ease-out infinite;
@@ -2071,11 +2071,11 @@
 .radio-global-atmosphere__broadcast i {
   position: absolute;
   inset: 13%;
-  border: 2px solid rgba(0, 88, 164, .15);
+  border: 2px solid rgba(0, 88, 164, .34);
   border-radius: 50%;
 }
-.radio-global-atmosphere__broadcast i:nth-child(2) { inset: 27%; border-color: rgba(230, 185, 0, .22); }
-.radio-global-atmosphere__broadcast i:nth-child(3) { inset: 41%; border-color: rgba(0, 88, 164, .2); }
+.radio-global-atmosphere__broadcast i:nth-child(2) { inset: 27%; border-color: rgba(230, 185, 0, .5); }
+.radio-global-atmosphere__broadcast i:nth-child(3) { inset: 41%; border-color: rgba(0, 88, 164, .44); }
 .radio-global-atmosphere__broadcast--one { top: 24%; right: 5%; }
 .radio-global-atmosphere__broadcast--two {
   bottom: 8%;
@@ -2091,7 +2091,7 @@
   justify-content: center;
   gap: 4px;
   height: 92px;
-  opacity: .24;
+  opacity: .55;
   transform: rotate(-8deg);
 }
 .radio-global-atmosphere__wave i {
@@ -2107,7 +2107,7 @@
 .radio-global-atmosphere__wave i:nth-child(4n) { animation-delay: -.7s; }
 .radio-global-atmosphere__wave i:nth-child(5n) { height: 82%; }
 .radio-global-atmosphere__wave--one { top: 15%; right: 20%; width: 240px; }
-.radio-global-atmosphere__wave--two { bottom: 18%; right: 8%; width: 180px; opacity: .16; transform: rotate(8deg); }
+.radio-global-atmosphere__wave--two { bottom: 18%; right: 8%; width: 180px; opacity: .4; transform: rotate(8deg); }
 .radio-global-atmosphere__note {
   position: absolute;
   color: #d4a900;
@@ -2133,17 +2133,17 @@
 .radio-global-atmosphere__signal-dot--two { top: 19%; right: 11%; width: 8px; height: 8px; animation-delay: -1.2s; }
 @keyframes radio-vinyl-spin { to { transform: rotate(360deg); } }
 @keyframes radio-broadcast-pulse {
-  0% { opacity: .18; transform: scale(.86) scaleX(.72); }
+  0% { opacity: .4; transform: scale(.86) scaleX(.72); }
   50% { opacity: .6; }
-  100% { opacity: .12; transform: scale(1.12) scaleX(.72); }
+  100% { opacity: .3; transform: scale(1.12) scaleX(.72); }
 }
 @keyframes radio-wave-dance {
   from { transform: scaleY(.35); }
   to { transform: scaleY(1.55); }
 }
 @keyframes radio-note-drift {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); opacity: .22; }
-  50% { transform: translate3d(12px, -24px, 0) rotate(8deg); opacity: .62; }
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); opacity: .58; }
+  50% { transform: translate3d(12px, -24px, 0) rotate(8deg); opacity: .95; }
 }
 @keyframes radio-dot-beat {
   0%, 100% { transform: scale(.8); opacity: .5; }
