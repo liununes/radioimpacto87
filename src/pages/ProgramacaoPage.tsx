@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Radio, Clock, ArrowLeft } from "lucide-react";
+import { Radio, Clock, ArrowLeft, CalendarDays, Mic2 } from "lucide-react";
 import { getProgramas, getLocutores, getProgramaAtual, type Programa, type Locutor } from "@/lib/radioStore";
 import PhotoLightbox from "@/components/PhotoLightbox";
 import { Link } from "react-router-dom";
@@ -34,8 +34,9 @@ const ProgramacaoPage = () => {
     fetchData();
   }, []);
 
-  const getLocutorFoto = (id: string) => locutores.find(l => l.id === id)?.foto || "";
-  const getLocutorNome = (id: string) => locutores.find(l => l.id === id)?.nome || "";
+  const getLocutor = (id: string) => locutores.find(l => l.id === id);
+  const getLocutorFoto = (id: string) => getLocutor(id)?.foto || "";
+  const getLocutorNome = (id: string) => getLocutor(id)?.nome || "Equipe Impacto";
 
   const images = programas
     .map(p => ({ src: p.foto || getLocutorFoto(p.locutorId), alt: p.nome }))
@@ -46,123 +47,138 @@ const ProgramacaoPage = () => {
     .sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
 
   return (
-    <div className="radio-programacao-page min-h-screen w-full max-w-full overflow-x-clip box-border" style={{ backgroundColor: "var(--schedule-page-bg, #ffffff)", color: "var(--text-content, hsl(var(--foreground)))" }}><div className="mx-auto box-border w-full max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
-      <div className="flex items-center gap-6 mb-16">
-        <Link to="/" className="w-12 h-12 rounded-full border shadow-md flex items-center justify-center transition-all group" style={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))", color: "var(--text-title, hsl(var(--foreground)))" }}>
-          <ArrowLeft className="w-6 h-6 text-primary group-hover:-translate-x-1 transition-transform" />
-        </Link>
-        <div>
-          <span className="font-black uppercase tracking-[0.5em] text-[10px] mb-2 block" style={{ color: 'var(--schedule-muted-color, #cbd5e1)' }}>HORÁRIOS</span>
-          <h1 className="text-4xl md:text-5xl font-black tracking-tighter uppercase leading-none" style={{ color: 'var(--schedule-heading-color, #002e5d)' }}>Nossa <span className="underline decoration-yellow-400" style={{ color: 'var(--schedule-time-color, #ffed32)' }}>Programação</span></h1>
-        </div>
-      </div>
-
-      {programas.length === 0 ? (
-        <div className="p-12 sm:p-20 rounded-3xl border text-center shadow-xl" style={{ backgroundColor: "hsl(var(--card))", borderColor: "hsl(var(--border))", color: "hsl(var(--card-foreground))" }}>
-          <Radio className="w-16 h-16 mx-auto mb-6" style={{ color: "var(--text-muted, hsl(var(--muted-foreground)))" }} />
-          <p className="text-xl font-bold uppercase tracking-widest" style={{ color: "var(--text-muted, hsl(var(--muted-foreground)))" }}>Sintonizando a grade...</p>
-        </div>
-      ) : (
-        <div className="space-y-8">
-          <div className="border-b" style={{ borderColor: "hsl(var(--border))" }}>
-            <div className="flex items-center gap-2 overflow-x-auto pb-3 -mb-px" role="tablist" aria-label="Dias da semana">
-              {DIAS_COMPLETOS.map((dia, index) => {
-                const quantidade = programas.filter(p => p.diasSemana.includes(index)).length;
-                const selecionado = diaSelecionado === index;
-                return (
-                  <button
-                    key={dia}
-                    type="button"
-                    role="tab"
-                    aria-selected={selecionado}
-                    onClick={() => setDiaSelecionado(index)}
-                    className="shrink-0 min-w-[104px] px-5 py-3 rounded-t-xl border-b-4 text-sm font-black uppercase tracking-wide transition-all" style={selecionado ? { backgroundColor: "hsl(var(--primary))", color: "hsl(var(--primary-foreground))", borderColor: "var(--clube-yellow)", boxShadow: "0 4px 12px rgba(0,0,0,.10)" } : { backgroundColor: "var(--schedule-tab-bg, #252b36)", color: "var(--schedule-muted-color, #cbd5e1)", borderColor: "transparent" }}
-                  >
-                    <span className="block">{dia}</span>
-                  </button>
-                );
-              })}
+    <main className="radio-programacao-page min-h-screen w-full max-w-full overflow-x-clip box-border" style={{ backgroundColor: "var(--schedule-page-bg, #ffffff)", color: "var(--text-content, hsl(var(--foreground)))" }}>
+      <div className="mx-auto box-border w-full max-w-[1280px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+        <header className="mb-10 flex flex-col gap-6 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex items-start gap-4 sm:gap-5">
+            <Link to="/" aria-label="Voltar ao início" className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors hover:opacity-75 sm:h-12 sm:w-12" style={{ backgroundColor: "var(--schedule-card-bg, #252b36)", borderColor: "hsl(var(--border))", color: "var(--schedule-title-color, #ffffff)" }}>
+              <ArrowLeft className="h-5 w-5" />
+            </Link>
+            <div>
+              <span className="mb-2 block text-[10px] font-black uppercase tracking-[0.35em]" style={{ color: "var(--schedule-muted-color, #64748b)" }}>RÁDIO IMPACTO FM</span>
+              <h1 className="text-3xl font-black uppercase leading-none tracking-tight sm:text-5xl" style={{ color: "var(--schedule-heading-color, #002e5d)" }}>
+                Nossa <span style={{ color: "var(--schedule-time-color, #ffed32)" }}>Programação</span>
+              </h1>
+              <p className="mt-3 max-w-xl text-sm sm:text-base" style={{ color: "var(--schedule-muted-color, #64748b)" }}>Confira os programas, horários e quem acompanha você todos os dias.</p>
             </div>
           </div>
-
-          <div className="flex items-center justify-between gap-4">
-            <h2 className="text-2xl font-black uppercase tracking-tighter" style={{ color: 'var(--schedule-heading-color, #002e5d)' }}>
-              {DIAS_COMPLETOS[diaSelecionado]}
-            </h2>
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--schedule-muted-color, #cbd5e1)" }}>
-              {programasDoDia.length} {programasDoDia.length === 1 ? "programa" : "programas"}
-            </span>
-          </div>
-
-          {programasDoDia.length === 0 ? (
-            <div className="rounded-2xl border border-dashed p-12 text-center" style={{ borderColor: "hsl(var(--border))", backgroundColor: "hsl(var(--card))", color: "hsl(var(--card-foreground))" }}>
-              <Radio className="w-12 h-12 mx-auto mb-4" style={{ color: "hsl(var(--muted-foreground))" }} />
-              <p className="font-bold" style={{ color: "hsl(var(--muted-foreground))" }}>Não há programas cadastrados para {DIAS_COMPLETOS[diaSelecionado]}.</p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 animate-in fade-in slide-in-from-bottom duration-500">
-              {programasDoDia.map(prog => {
-                const isAoVivo = atual?.programa.id === prog.id;
-                const fotoDoPrograma = Boolean(prog.foto);
-                const foto = prog.foto || getLocutorFoto(prog.locutorId);
-                const imgIndex = images.findIndex(img => img.src === foto);
-
-                return (
-                  <article
-                    key={`${diaSelecionado}-${prog.id}`}
-                    className={`group overflow-hidden rounded-xl border transition-all duration-300 hover:-translate-y-1 ${isAoVivo ? "border-red-500 shadow-lg shadow-red-500/15" : "shadow-sm"}`} style={{ backgroundColor: "var(--schedule-card-bg, hsl(var(--card)))", color: "hsl(var(--card-foreground))", borderColor: isAoVivo ? undefined : "hsl(var(--border))" }}
-                  >
-                    <div className="relative aspect-square w-full overflow-hidden rounded-t-xl" style={{ backgroundColor: "var(--schedule-card-bg, hsl(var(--card)))" }}>
-                      {foto ? (
-                        <img
-                          src={foto}
-                          alt={fotoDoPrograma ? `Arte do programa ${prog.nome}` : `Foto do locutor ${getLocutorNome(prog.locutorId)}`}
-                          className={`block h-full w-full cursor-zoom-in ${fotoDoPrograma ? "object-contain" : "object-cover"}`}
-                          onClick={() => imgIndex >= 0 && setLightboxIndex(imgIndex)}
-                        />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center">
-                          <Radio className="h-10 w-10" style={{ color: "hsl(var(--muted-foreground))" }} />
-                        </div>
-                      )}
-                      {isAoVivo && (
-                        <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-red-600 px-3 py-1 text-[10px] font-extrabold tracking-wide text-white shadow">
-                          <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
-                          NO AR AGORA
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="space-y-2 p-4">
-                      <h3 className="text-base font-extrabold uppercase leading-snug tracking-tight" style={{ color: "var(--text-title, hsl(var(--foreground)))" }}>
-                        {prog.nome}
-                      </h3>
-                      <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--schedule-text-color, #f1f5f9)" }}>
-                        {getLocutorNome(prog.locutorId)}
-                      </p>
-                      <div className="flex items-center gap-2 border-t pt-3 text-sm font-bold" style={{ borderColor: "hsl(var(--border))", color: "var(--schedule-time-color, #ffed32)" }}>
-                        <Clock className="h-4 w-4 shrink-0" />
-                        <span>{prog.horaInicio} - {prog.horaFim}</span>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+          {atual && (
+            <div className="flex items-center gap-3 rounded-xl border px-4 py-3 sm:max-w-xs" style={{ backgroundColor: "var(--schedule-card-bg, #252b36)", borderColor: "hsl(var(--border))" }}>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-600 text-white"><Radio className="h-5 w-5" /></span>
+              <div className="min-w-0">
+                <span className="block text-[10px] font-black uppercase tracking-widest text-red-500">No ar agora</span>
+                <strong className="block truncate text-sm" style={{ color: "var(--schedule-title-color, #ffffff)" }}>{atual.programa.nome}</strong>
+                <span className="block truncate text-xs" style={{ color: "var(--schedule-muted-color, #cbd5e1)" }}>{atual.locutor.nome}</span>
+              </div>
             </div>
           )}
-        </div>
-      )}
+        </header>
 
-      {lightboxIndex !== null && (
-        <PhotoLightbox
-          images={images}
-          currentIndex={lightboxIndex}
-          onClose={() => setLightboxIndex(null)}
-          onNavigate={setLightboxIndex}
-        />
-      )}
-    </div>
-    </div>
+        {loading ? (
+          <div className="rounded-2xl border p-12 text-center" style={{ backgroundColor: "var(--schedule-card-bg, #252b36)", borderColor: "hsl(var(--border))" }}>
+            <Radio className="mx-auto mb-4 h-10 w-10 animate-pulse" style={{ color: "var(--schedule-time-color, #ffed32)" }} />
+            <p className="text-sm font-bold" style={{ color: "var(--schedule-title-color, #ffffff)" }}>Carregando programação...</p>
+          </div>
+        ) : (
+          <>
+            <section aria-label="Programação por dia">
+              <div className="mb-6 flex items-center gap-2">
+                <CalendarDays className="h-5 w-5" style={{ color: "var(--schedule-time-color, #ffed32)" }} />
+                <h2 className="text-sm font-black uppercase tracking-widest" style={{ color: "var(--schedule-heading-color, #002e5d)" }}>Escolha o dia</h2>
+              </div>
+              <div className="mb-8 flex gap-2 overflow-x-auto pb-3" role="tablist" aria-label="Dias da semana">
+                {DIAS_COMPLETOS.map((dia, index) => {
+                  const selecionado = diaSelecionado === index;
+                  return (
+                    <button
+                      key={dia}
+                      type="button"
+                      role="tab"
+                      aria-selected={selecionado}
+                      onClick={() => setDiaSelecionado(index)}
+                      className="shrink-0 rounded-full border px-5 py-3 text-xs font-extrabold uppercase tracking-wide transition-all sm:px-6"
+                      style={selecionado
+                        ? { backgroundColor: "var(--schedule-heading-color, #002e5d)", color: "#ffffff", borderColor: "var(--schedule-heading-color, #002e5d)", boxShadow: "0 5px 16px rgba(0,0,0,.12)" }
+                        : { backgroundColor: "var(--schedule-tab-bg, #252b36)", color: "var(--schedule-muted-color, #cbd5e1)", borderColor: "hsl(var(--border))" }}
+                    >
+                      {dia}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b pb-4" style={{ borderColor: "hsl(var(--border))" }}>
+                <div>
+                  <span className="mb-1 block text-[10px] font-bold uppercase tracking-[0.25em]" style={{ color: "var(--schedule-muted-color, #64748b)" }}>GRADE DO DIA</span>
+                  <h2 className="text-2xl font-black uppercase tracking-tight sm:text-3xl" style={{ color: "var(--schedule-heading-color, #002e5d)" }}>{DIAS_COMPLETOS[diaSelecionado]}</h2>
+                </div>
+                <span className="text-xs font-semibold" style={{ color: "var(--schedule-muted-color, #64748b)" }}>{programasDoDia.length} {programasDoDia.length === 1 ? "programa" : "programas"}</span>
+              </div>
+
+              {programasDoDia.length === 0 ? (
+                <div className="rounded-2xl border border-dashed p-10 text-center sm:p-14" style={{ backgroundColor: "var(--schedule-card-bg, #252b36)", borderColor: "hsl(var(--border))" }}>
+                  <Radio className="mx-auto mb-4 h-10 w-10" style={{ color: "var(--schedule-muted-color, #cbd5e1)" }} />
+                  <p className="font-semibold" style={{ color: "var(--schedule-title-color, #ffffff)" }}>Não há programas cadastrados para {DIAS_COMPLETOS[diaSelecionado]}.</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  {programasDoDia.map(prog => {
+                    const isAoVivo = atual?.programa.id === prog.id;
+                    const fotoDoPrograma = Boolean(prog.foto);
+                    const foto = prog.foto || getLocutorFoto(prog.locutorId);
+                    const imgIndex = images.findIndex(img => img.src === foto);
+                    return (
+                      <article key={`${diaSelecionado}-${prog.id}`} className="group flex min-h-[156px] overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg" style={{ backgroundColor: "var(--schedule-card-bg, #252b36)", borderColor: isAoVivo ? "#dc2626" : "hsl(var(--border))" }}>
+                        <div className="relative flex w-28 shrink-0 items-center justify-center overflow-hidden sm:w-40" style={{ backgroundColor: "var(--schedule-page-bg, #ffffff)" }}>
+                          {foto ? (
+                            <img src={foto} alt={fotoDoPrograma ? `Arte do programa ${prog.nome}` : `Foto de ${getLocutorNome(prog.locutorId)}`} className={`h-full w-full cursor-zoom-in ${fotoDoPrograma ? "object-contain" : "object-cover"}`} onClick={() => imgIndex >= 0 && setLightboxIndex(imgIndex)} />
+                          ) : <Radio className="h-9 w-9" style={{ color: "var(--schedule-muted-color, #64748b)" }} />}
+                          {isAoVivo && <span className="absolute left-2 top-2 rounded-full bg-red-600 px-2 py-1 text-[9px] font-black uppercase text-white">No ar</span>}
+                        </div>
+                        <div className="flex min-w-0 flex-1 flex-col justify-center p-4 sm:p-5">
+                          <span className="mb-2 flex items-center gap-2 text-[10px] font-black uppercase tracking-widest" style={{ color: "var(--schedule-time-color, #ffed32)" }}>
+                            <Clock className="h-3.5 w-3.5" /> {prog.horaInicio} – {prog.horaFim}
+                          </span>
+                          <h3 className="text-base font-extrabold uppercase leading-snug sm:text-lg" style={{ color: "var(--schedule-title-color, #ffffff)" }}>{prog.nome}</h3>
+                          <p className="mt-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--schedule-text-color, #f1f5f9)" }}>{getLocutorNome(prog.locutorId)}</p>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+
+            {locutores.length > 0 && (
+              <section className="mt-16 border-t pt-10 sm:mt-20 sm:pt-12" style={{ borderColor: "hsl(var(--border))" }}>
+                <div className="mb-7 flex items-center gap-3">
+                  <Mic2 className="h-5 w-5" style={{ color: "var(--schedule-time-color, #ffed32)" }} />
+                  <div>
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.25em]" style={{ color: "var(--schedule-muted-color, #64748b)" }}>QUEM FAZ A RÁDIO</span>
+                    <h2 className="text-2xl font-black uppercase tracking-tight sm:text-3xl" style={{ color: "var(--schedule-heading-color, #002e5d)" }}>Nossos locutores</h2>
+                  </div>
+                </div>
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+                  {locutores.map(locutor => (
+                    <article key={locutor.id} className="overflow-hidden rounded-2xl border p-3 sm:p-4" style={{ backgroundColor: "var(--schedule-card-bg, #252b36)", borderColor: "hsl(var(--border))" }}>
+                      <div className="mb-3 aspect-square overflow-hidden rounded-xl" style={{ backgroundColor: "var(--schedule-page-bg, #ffffff)" }}>
+                        {locutor.foto ? <img src={locutor.foto} alt={locutor.nome} className="h-full w-full object-cover" loading="lazy" /> : <div className="flex h-full items-center justify-center"><Mic2 className="h-10 w-10" style={{ color: "var(--schedule-muted-color, #64748b)" }} /></div>}
+                      </div>
+                      <h3 className="text-sm font-extrabold uppercase" style={{ color: "var(--schedule-title-color, #ffffff)" }}>{locutor.nome}</h3>
+                      {locutor.bio && <p className="mt-1 line-clamp-3 text-xs leading-relaxed" style={{ color: "var(--schedule-muted-color, #cbd5e1)" }}>{locutor.bio}</p>}
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )}
+          </>
+        )}
+
+        {lightboxIndex !== null && (
+          <PhotoLightbox images={images} currentIndex={lightboxIndex} onClose={() => setLightboxIndex(null)} onNavigate={setLightboxIndex} />
+        )}
+      </div>
+    </main>
   );
 };
 
