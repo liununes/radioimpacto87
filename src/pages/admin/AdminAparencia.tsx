@@ -468,6 +468,32 @@ const AdminAparencia = () => {
 
         {/* --- DESIGN DO SITE TAB --- */}
         <TabsContent value="layout" className="space-y-8 animate-in fade-in zoom-in-95 duration-500">
+           <Card className="rounded-xl border border-border shadow-sm bg-card text-card-foreground">
+             <CardHeader className="p-6 border-b border-border/50">
+               <CardTitle className="text-base font-bold text-foreground">Cores da página de Programação</CardTitle>
+               <CardDescription className="text-sm">Altere separadamente o fundo geral da página e o fundo dos cartões dos programas. Depois clique em Publicar Mudanças.</CardDescription>
+             </CardHeader>
+             <CardContent className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+               <div className="space-y-2">
+                 <Label className="text-xs font-semibold">Fundo geral da página</Label>
+                 <div className="flex items-center gap-3">
+                   <input type="color" value={theme.schedulePageBg || "#f1f2f5"} onChange={e => updateField("schedulePageBg", e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
+                   <span className="text-xs font-mono text-muted-foreground">{theme.schedulePageBg || "#f1f2f5"}</span>
+                 </div>
+               </div>
+               <div className="space-y-2">
+                 <Label className="text-xs font-semibold">Fundo dos cartões dos programas</Label>
+                 <div className="flex items-center gap-3">
+                   <input type="color" value={theme.scheduleCardBg || "#252b36"} onChange={e => updateField("scheduleCardBg", e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
+                   <span className="text-xs font-mono text-muted-foreground">{theme.scheduleCardBg || "#252b36"}</span>
+                 </div>
+               </div>
+               <div className="sm:col-span-2 grid grid-cols-2 gap-3 rounded-xl p-4" style={{ backgroundColor: theme.schedulePageBg || "#f1f2f5" }}>
+                 <div className="rounded-lg p-4 text-sm font-bold" style={{ backgroundColor: theme.scheduleCardBg || "#252b36", color: "#ffffff" }}>Cartão de exemplo</div>
+                 <div className="rounded-lg p-4 text-sm font-bold" style={{ backgroundColor: theme.scheduleCardBg || "#252b36", color: "#ffffff" }}>Programação</div>
+               </div>
+             </CardContent>
+           </Card>
            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <Card className="rounded-xl border border-border shadow-sm bg-card text-card-foreground">
                  <CardHeader className="p-6 border-b border-border/50">
