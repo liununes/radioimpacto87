@@ -488,6 +488,25 @@ const AdminAparencia = () => {
                    <span className="text-xs font-mono text-muted-foreground">{theme.scheduleCardBg || "#252b36"}</span>
                  </div>
                </div>
+               <div className="sm:col-span-2 border-t border-border pt-5">
+                 <h4 className="mb-4 text-sm font-bold text-foreground">Cores dos textos</h4>
+                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                   {([
+                     ["scheduleTitleColor", "Títulos dos programas", "#ffffff"],
+                     ["scheduleTextColor", "Nome dos locutores", "#f1f5f9"],
+                     ["scheduleMutedColor", "Textos secundários e abas", "#cbd5e1"],
+                     ["scheduleTimeColor", "Horários e detalhes", "#ffed32"],
+                   ] as const).map(([field, label, fallback]) => (
+                     <div key={field} className="space-y-2">
+                       <Label className="text-xs font-semibold">{label}</Label>
+                       <div className="flex items-center gap-3">
+                         <input type="color" value={(theme as any)[field] || fallback} onChange={e => updateField(field as keyof ThemeConfig, e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
+                         <span className="text-xs font-mono text-muted-foreground">{(theme as any)[field] || fallback}</span>
+                       </div>
+                     </div>
+                   ))}
+                 </div>
+               </div>
                <div className="sm:col-span-2 grid grid-cols-2 gap-3 rounded-xl p-4" style={{ backgroundColor: theme.schedulePageBg || "#f1f2f5" }}>
                  <div className="rounded-lg p-4 text-sm font-bold" style={{ backgroundColor: theme.scheduleCardBg || "#252b36", color: "#ffffff" }}>Cartão de exemplo</div>
                  <div className="rounded-lg p-4 text-sm font-bold" style={{ backgroundColor: theme.scheduleCardBg || "#252b36", color: "#ffffff" }}>Programação</div>
