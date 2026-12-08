@@ -2002,6 +2002,161 @@
 }
 
 
+
+/* Atmosfera sonora global: identidade de rádio presente em todas as páginas públicas. */
+.radio-site-shell { position: relative; isolation: isolate; }
+.radio-global-atmosphere {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  background:
+    radial-gradient(ellipse at 8% 18%, rgba(0, 83, 155, .075), transparent 35%),
+    radial-gradient(ellipse at 92% 72%, rgba(255, 213, 35, .075), transparent 32%);
+}
+.radio-global-atmosphere__grid {
+  position: absolute;
+  inset: 0;
+  opacity: .15;
+  background-image: linear-gradient(rgba(0, 65, 125, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 65, 125, .08) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+.radio-global-atmosphere__vinyl {
+  position: absolute;
+  display: block;
+  width: clamp(190px, 27vw, 390px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  opacity: .12;
+  background: repeating-radial-gradient(circle, #073e72 0 1px, transparent 2px 8px), radial-gradient(circle, #0b5796 0 12%, #082f55 13% 15%, #071f38 16% 100%);
+  box-shadow: 0 0 0 1px rgba(0, 70, 130, .22), 0 20px 70px rgba(0, 34, 70, .12);
+  animation: radio-vinyl-spin 34s linear infinite;
+}
+.radio-global-atmosphere__vinyl i {
+  position: absolute;
+  inset: 42%;
+  border: 5px solid rgba(255, 216, 42, .8);
+  border-radius: 50%;
+  background: #f4cf27;
+  box-shadow: inset 0 0 0 5px rgba(0, 46, 93, .35);
+}
+.radio-global-atmosphere__vinyl--one { top: 8%; left: -9%; }
+.radio-global-atmosphere__vinyl--two {
+  width: clamp(130px, 18vw, 250px);
+  right: -6%;
+  bottom: 10%;
+  opacity: .09;
+  animation-duration: 46s;
+  animation-direction: reverse;
+}
+.radio-global-atmosphere__broadcast {
+  position: absolute;
+  width: clamp(150px, 22vw, 310px);
+  aspect-ratio: 1;
+  border: 2px solid rgba(0, 88, 164, .18);
+  border-radius: 50%;
+  transform: scaleX(.72);
+  animation: radio-broadcast-pulse 5.5s ease-out infinite;
+}
+.radio-global-atmosphere__broadcast i {
+  position: absolute;
+  inset: 13%;
+  border: 2px solid rgba(0, 88, 164, .15);
+  border-radius: 50%;
+}
+.radio-global-atmosphere__broadcast i:nth-child(2) { inset: 27%; border-color: rgba(230, 185, 0, .22); }
+.radio-global-atmosphere__broadcast i:nth-child(3) { inset: 41%; border-color: rgba(0, 88, 164, .2); }
+.radio-global-atmosphere__broadcast--one { top: 24%; right: 5%; }
+.radio-global-atmosphere__broadcast--two {
+  bottom: 8%;
+  left: 12%;
+  width: clamp(120px, 16vw, 220px);
+  animation-delay: -2.8s;
+  animation-duration: 6.5s;
+}
+.radio-global-atmosphere__wave {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 92px;
+  opacity: .24;
+  transform: rotate(-8deg);
+}
+.radio-global-atmosphere__wave i {
+  display: block;
+  width: 4px;
+  height: 24%;
+  border-radius: 10px;
+  background: linear-gradient(to top, #0757a6, #e5bd20);
+  transform-origin: center;
+  animation: radio-wave-dance 1.05s ease-in-out infinite alternate;
+}
+.radio-global-atmosphere__wave i:nth-child(3n) { animation-delay: -.35s; }
+.radio-global-atmosphere__wave i:nth-child(4n) { animation-delay: -.7s; }
+.radio-global-atmosphere__wave i:nth-child(5n) { height: 82%; }
+.radio-global-atmosphere__wave--one { top: 15%; right: 20%; width: 240px; }
+.radio-global-atmosphere__wave--two { bottom: 18%; right: 8%; width: 180px; opacity: .16; transform: rotate(8deg); }
+.radio-global-atmosphere__note {
+  position: absolute;
+  color: #d4a900;
+  font-family: Georgia, serif;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 8px 22px rgba(180, 137, 0, .15);
+  animation: radio-note-drift 8s ease-in-out infinite;
+}
+.radio-global-atmosphere__note--one { top: 35%; left: 13%; font-size: 58px; }
+.radio-global-atmosphere__note--two { top: 68%; right: 18%; font-size: 76px; animation-delay: -3s; }
+.radio-global-atmosphere__note--three { bottom: 9%; left: 44%; font-size: 42px; animation-delay: -5s; }
+.radio-global-atmosphere__signal-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f2c500;
+  box-shadow: 0 0 0 7px rgba(242, 197, 0, .12), 0 0 24px rgba(242, 197, 0, .35);
+  animation: radio-dot-beat 2.4s ease-in-out infinite;
+}
+.radio-global-atmosphere__signal-dot--one { top: 53%; left: 7%; }
+.radio-global-atmosphere__signal-dot--two { top: 19%; right: 11%; width: 8px; height: 8px; animation-delay: -1.2s; }
+@keyframes radio-vinyl-spin { to { transform: rotate(360deg); } }
+@keyframes radio-broadcast-pulse {
+  0% { opacity: .18; transform: scale(.86) scaleX(.72); }
+  50% { opacity: .6; }
+  100% { opacity: .12; transform: scale(1.12) scaleX(.72); }
+}
+@keyframes radio-wave-dance {
+  from { transform: scaleY(.35); }
+  to { transform: scaleY(1.55); }
+}
+@keyframes radio-note-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); opacity: .22; }
+  50% { transform: translate3d(12px, -24px, 0) rotate(8deg); opacity: .62; }
+}
+@keyframes radio-dot-beat {
+  0%, 100% { transform: scale(.8); opacity: .5; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+@media (max-width: 767px) {
+  .radio-global-atmosphere__vinyl--one { left: -25%; top: 18%; }
+  .radio-global-atmosphere__vinyl--two { right: -23%; bottom: 18%; }
+  .radio-global-atmosphere__broadcast--one { right: -22%; top: 35%; }
+  .radio-global-atmosphere__wave--one { right: -12%; top: 12%; transform: scale(.72) rotate(-8deg); }
+  .radio-global-atmosphere__wave--two { right: -12%; bottom: 13%; transform: scale(.7) rotate(8deg); }
+  .radio-global-atmosphere__note--one { left: 5%; font-size: 42px; }
+  .radio-global-atmosphere__note--two { right: 6%; font-size: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radio-global-atmosphere *,
+  .radio-global-atmosphere *::before,
+  .radio-global-atmosphere *::after { animation: none !important; }
+}
+
 /* Fundo animado exclusivo da página de programação — identidade Impacto FM. */
 .radio-programacao-page {
   position: relative;
