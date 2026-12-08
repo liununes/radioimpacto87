@@ -16,7 +16,7 @@ const PlayerPage = () => {
 
   useEffect(() => {
     const loadData = async () => {
-      const [site, streaming, programa] = await Promise.all([
+      const [site, streaming, programa, siteTheme] = await Promise.all([
         getSiteConfig("site"),
         getSiteConfig("streaming"),
         getProgramaAtual(),
