@@ -142,7 +142,7 @@ const ProgramacaoPage = () => {
                       <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--text-content, hsl(var(--muted-foreground)))" }}>
                         {getLocutorNome(prog.locutorId)}
                       </p>
-                      <div className="flex items-center gap-2 border-t pt-3 text-sm font-bold" style={{ borderColor: "hsl(var(--border))", color: "var(--text-detail)" }} style={{ color: "var(--text-detail)" }}>
+                      <div className="flex items-center gap-2 border-t pt-3 text-sm font-bold" style={{ borderColor: "hsl(var(--border))", color: "var(--text-detail)" }}>
                         <Clock className="h-4 w-4 shrink-0" />
                         <span>{prog.horaInicio} - {prog.horaFim}</span>
                       </div>
