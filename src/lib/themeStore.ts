@@ -163,6 +163,7 @@ export interface ThemeConfig {
   playerPageArtworkBg?: string;
   // Schedule page colors
   schedulePageBg?: string;
+  scheduleTabBg?: string;
   scheduleCardBg?: string;
   scheduleHeadingColor?: string;
   scheduleTitleColor?: string;
@@ -314,7 +315,8 @@ export const DEFAULT_THEME: ThemeConfig = {
   playerPageButtonBg: "#ffffff",
   playerPageButtonText: "#06172b",
   playerPageArtworkBg: "#102b49",
-  schedulePageBg: "#f1f2f5",
+  schedulePageBg: "#ffffff",
+  scheduleTabBg: "#252b36",
   scheduleCardBg: "#252b36",
   scheduleHeadingColor: "#002e5d",
   scheduleTitleColor: "#ffffff",
@@ -406,7 +408,8 @@ export function applyTheme(config: ThemeConfig) {
   root.style.setProperty("--player-live-border", config.playerLiveBorderColor || "#ffffff");
   root.style.setProperty("--player-live-border-size", config.showPlayerLiveBorder ? (config.playerLiveBorderSize || "8px") : "0px");
   
-  root.style.setProperty("--schedule-page-bg", config.schedulePageBg || "#f1f2f5");
+  root.style.setProperty("--schedule-page-bg", config.schedulePageBg || "#ffffff");
+  root.style.setProperty("--schedule-tab-bg", config.scheduleTabBg || "#252b36");
   root.style.setProperty("--schedule-card-bg", config.scheduleCardBg || "#252b36");
   root.style.setProperty("--schedule-heading-color", config.scheduleHeadingColor || "#002e5d");
   root.style.setProperty("--schedule-title-color", config.scheduleTitleColor || "#ffffff");
