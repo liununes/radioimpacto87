@@ -522,6 +522,36 @@ const AdminAparencia = () => {
               </Card>
               <Card className="rounded-xl border border-border shadow-sm bg-card text-card-foreground">
                  <CardHeader className="p-6 border-b border-border/50">
+                    <CardTitle className="text-base font-bold text-foreground">Player — Página exclusiva</CardTitle>
+                    <CardDescription className="text-sm">Personalize as cores da página de transmissão em /player. Estas opções não alteram a barra inferior do site.</CardDescription>
+                 </CardHeader>
+                 <CardContent className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    {([
+                      ["playerPageBg", "Fundo da página", "#06172b"],
+                      ["playerPageText", "Texto principal", "#ffffff"],
+                      ["playerPageMuted", "Textos secundários", "#9aa9ba"],
+                      ["playerPageAccent", "Indicador ao vivo", "#ef4444"],
+                      ["playerPageButtonBg", "Fundo do botão Play/Pause", "#ffffff"],
+                      ["playerPageButtonText", "Ícone do botão Play/Pause", "#06172b"],
+                      ["playerPageArtworkBg", "Fundo da imagem do programa", "#102b49"],
+                    ] as const).map(([field, label, fallback]) => (
+                      <div key={field} className="space-y-2">
+                        <Label className="text-xs font-semibold">{label}</Label>
+                        <div className="flex items-center gap-3">
+                          <input type="color" value={(theme as any)[field] || fallback} onChange={e => updateField(field as keyof ThemeConfig, e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
+                          <span className="text-xs font-mono text-muted-foreground">{(theme as any)[field] || fallback}</span>
+                        </div>
+                      </div>
+                    ))}
+                    <div className="sm:col-span-2 rounded-xl p-5 flex items-center justify-center gap-4" style={{ background: theme.playerPageBg || "#06172b", color: theme.playerPageText || "#ffffff" }}>
+                      <span className="text-sm font-semibold">Prévia do player</span>
+                      <span className="rounded-full w-10 h-10 flex items-center justify-center" style={{ background: theme.playerPageButtonBg || "#ffffff", color: theme.playerPageButtonText || "#06172b" }}>▶</span>
+                      <span className="text-xs" style={{ color: theme.playerPageMuted || "#9aa9ba" }}>Programação no ar</span>
+                    </div>
+                 </CardContent>
+              </Card>
+              <Card className="rounded-xl border border-border shadow-sm bg-card text-card-foreground">
+                 <CardHeader className="p-6 border-b border-border/50">
                     <CardTitle className="text-base font-bold text-foreground">Cidade Padrão</CardTitle>
                     <CardDescription className="text-sm">Define a localização base exibida no site</CardDescription>
                  </CardHeader>
