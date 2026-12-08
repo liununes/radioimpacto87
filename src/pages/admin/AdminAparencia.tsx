@@ -477,8 +477,15 @@ const AdminAparencia = () => {
                <div className="space-y-2">
                  <Label className="text-xs font-semibold">Fundo geral da página</Label>
                  <div className="flex items-center gap-3">
-                   <input type="color" value={theme.schedulePageBg || "#f1f2f5"} onChange={e => updateField("schedulePageBg", e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
-                   <span className="text-xs font-mono text-muted-foreground">{theme.schedulePageBg || "#f1f2f5"}</span>
+                   <input type="color" value={theme.schedulePageBg || "#ffffff"} onChange={e => updateField("schedulePageBg", e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
+                   <span className="text-xs font-mono text-muted-foreground">{theme.schedulePageBg || "#ffffff"}</span>
+                 </div>
+               </div>
+               <div className="space-y-2">
+                 <Label className="text-xs font-semibold">Fundo das abas dos dias (não selecionadas)</Label>
+                 <div className="flex items-center gap-3">
+                   <input type="color" value={theme.scheduleTabBg || "#252b36"} onChange={e => updateField("scheduleTabBg", e.target.value)} className="h-11 w-16 cursor-pointer rounded-md border border-border bg-background p-1" />
+                   <span className="text-xs font-mono text-muted-foreground">{theme.scheduleTabBg || "#252b36"}</span>
                  </div>
                </div>
                <div className="space-y-2">
@@ -508,7 +515,7 @@ const AdminAparencia = () => {
                    ))}
                  </div>
                </div>
-               <div className="sm:col-span-2 grid grid-cols-2 gap-3 rounded-xl p-4" style={{ backgroundColor: theme.schedulePageBg || "#f1f2f5" }}>
+               <div className="sm:col-span-2 grid grid-cols-2 gap-3 rounded-xl p-4" style={{ backgroundColor: theme.schedulePageBg || "#ffffff" }}>
                  <div className="rounded-lg p-4 text-sm font-bold" style={{ backgroundColor: theme.scheduleCardBg || "#252b36", color: "#ffffff" }}>Cartão de exemplo</div>
                  <div className="rounded-lg p-4 text-sm font-bold" style={{ backgroundColor: theme.scheduleCardBg || "#252b36", color: "#ffffff" }}>Programação</div>
                </div>
