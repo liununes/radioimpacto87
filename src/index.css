@@ -2003,6 +2003,13 @@
 
 
 
+
+/* Mantém o rodapé acima da camada decorativa global. */
+.radio-site-shell > footer {
+  position: relative;
+  z-index: 10;
+}
+
 /* Atmosfera sonora global: identidade de rádio presente em todas as páginas públicas. */
 .radio-site-shell { position: relative; isolation: isolate; }
 .radio-global-atmosphere {
