@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Play, Pause, Volume2, VolumeX, Radio } from "lucide-react";
 import { getSiteConfig, getProgramaAtual, type Programa, type Locutor } from "@/lib/radioStore";
+import { DEFAULT_THEME, type ThemeConfig } from "@/lib/themeStore";
 import { toast } from "sonner";
 
 const PlayerPage = () => {
@@ -10,6 +11,7 @@ const PlayerPage = () => {
   const [programaAtual, setProgramaAtual] = useState<{ programa: Programa; locutor: Locutor } | null>(null);
   const [volume, setVolume] = useState(1);
   const [isMuted, setIsMuted] = useState(false);
+  const [pageTheme, setPageTheme] = useState<ThemeConfig>(DEFAULT_THEME);
   const audioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
@@ -18,10 +20,12 @@ const PlayerPage = () => {
         getSiteConfig("site"),
         getSiteConfig("streaming"),
         getProgramaAtual(),
+        getSiteConfig("theme"),
       ]);
       setRadioName(site?.radioName || "Impacto FM");
       setStreamUrl(streaming?.streamUrl || "");
       setProgramaAtual(programa);
+      if (siteTheme) setPageTheme({ ...DEFAULT_THEME, ...siteTheme });
     };
 
     loadData();
@@ -119,7 +123,7 @@ const PlayerPage = () => {
   const programImage = programaAtual?.programa?.foto || programaAtual?.locutor?.foto;
 
   return (
-    <main className="min-h-screen bg-[#06172b] text-white flex items-center justify-center px-5 py-10 font-sans">
+    <main className="min-h-screen flex items-center justify-center px-5 py-10 font-sans" style={{ backgroundColor: pageTheme.playerPageBg || "#06172b", color: pageTheme.playerPageText || "#ffffff" }}>
       <audio ref={audioRef} preload="none" />
       <section className="w-full max-w-sm flex flex-col items-center text-center">
         <div className="flex items-center gap-2 mb-8 text-white/55">
@@ -129,11 +133,11 @@ const PlayerPage = () => {
 
         <div className="relative w-60 h-60 sm:w-64 sm:h-64 mb-8">
           <div className={`absolute -inset-2 rounded-full border border-white/10 ${isPlaying ? "animate-pulse" : ""}`} />
-          <div className="w-full h-full rounded-full overflow-hidden bg-[#102b49] border border-white/10 shadow-2xl">
+          <div className="w-full h-full rounded-full overflow-hidden border border-white/10 shadow-2xl" style={{ backgroundColor: pageTheme.playerPageArtworkBg || "#102b49" }}>
             {programImage ? (
               <img src={programImage} alt={programaAtual?.programa?.nome || "Programação atual"} className="w-full h-full object-cover" />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-white/25">
+              <div className="w-full h-full flex items-center justify-center" style={{ color: pageTheme.playerPageMuted || "#9aa9ba" }}>
                 <Radio className="w-20 h-20" strokeWidth={1} />
               </div>
             )}
@@ -141,8 +145,8 @@ const PlayerPage = () => {
         </div>
 
         <div className="flex items-center gap-2 mb-3">
-          <span className={`w-2 h-2 rounded-full ${isPlaying ? "bg-red-500 animate-pulse" : "bg-white/35"}`} />
-          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">
+          <span className={`w-2 h-2 rounded-full ${isPlaying ? "animate-pulse" : "bg-white/35"}`} style={isPlaying ? { backgroundColor: pageTheme.playerPageAccent || "#ef4444" } : undefined} />
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: pageTheme.playerPageMuted || "#9aa9ba" }}>
             {programaAtual ? "Programação no ar" : "Transmissão ao vivo"}
           </span>
         </div>
@@ -150,7 +154,7 @@ const PlayerPage = () => {
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
           {programaAtual?.programa?.nome || "Rádio Impacto FM"}
         </h1>
-        <p className="mt-2 text-sm text-white/55">
+        <p className="mt-2 text-sm" style={{ color: pageTheme.playerPageMuted || "#9aa9ba" }}>
           {programaAtual?.locutor?.nome ? `Com ${programaAtual.locutor.nome}` : "Música e informação"}
         </p>
 
@@ -158,12 +162,12 @@ const PlayerPage = () => {
           type="button"
           onClick={togglePlay}
           aria-label={isPlaying ? "Pausar transmissão" : "Ouvir transmissão"}
-          className="mt-9 w-16 h-16 rounded-full bg-white text-[#06172b] flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-transform"
+          className="mt-9 w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-transform" style={{ backgroundColor: pageTheme.playerPageButtonBg || "#ffffff", color: pageTheme.playerPageButtonText || "#06172b" }}
         >
           {isPlaying ? <Pause className="w-7 h-7 fill-current" /> : <Play className="w-7 h-7 fill-current ml-1" />}
         </button>
 
-        <div className="mt-8 w-full max-w-[230px] flex items-center gap-3 text-white/50">
+        <div className="mt-8 w-full max-w-[230px] flex items-center gap-3" style={{ color: pageTheme.playerPageMuted || "#9aa9ba" }}>
           <button type="button" onClick={toggleMute} aria-label={isMuted ? "Ativar som" : "Silenciar"} className="hover:text-white transition-colors">
             {isMuted || volume === 0 ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
           </button>
@@ -174,7 +178,7 @@ const PlayerPage = () => {
             value={isMuted ? 0 : volume * 100}
             onChange={handleVolumeChange}
             aria-label="Volume"
-            className="flex-1 h-1 accent-white cursor-pointer"
+            className="flex-1 h-1 cursor-pointer" style={{ accentColor: pageTheme.playerPageText || "#ffffff" }}
           />
         </div>
       </section>
