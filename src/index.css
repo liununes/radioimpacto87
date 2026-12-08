@@ -2162,11 +2162,11 @@
 }
 
 /* Mantém a atmosfera visível entre as seções públicas sem comprometer os cartões. */
-.radio-home-content > #noticias,
-.radio-home-content > #promocoes,
-.radio-home-content > #galeria,
-.radio-home-content > .radio-music-section,
-.radio-home-content > .radio-about-section,
+.radio-home-content #noticias,
+.radio-home-content #promocoes,
+.radio-home-content #galeria,
+.radio-home-content .radio-music-section,
+.radio-home-content .radio-about-section,
 .radio-home-content .radio-entertainment-section {
   background-color: transparent !important;
 }
