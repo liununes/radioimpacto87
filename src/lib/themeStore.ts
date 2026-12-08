@@ -170,6 +170,11 @@ export interface ThemeConfig {
   playerPageButtonBg?: string;
   playerPageButtonText?: string;
   playerPageArtworkBg?: string;
+  // Global public radio atmosphere
+  radioAtmosphereEnabled?: boolean;
+  radioAtmosphereIntensity?: number;
+  radioAtmosphereBlue?: string;
+  radioAtmosphereYellow?: string;
   // Schedule page colors
   schedulePageBg?: string;
   scheduleTabBg?: string;
@@ -320,6 +325,12 @@ export const DEFAULT_THEME: ThemeConfig = {
   logoCircleColor2: "#ff8c00",
   footerLogoColor1: "#ffffff",
   footerLogoColor2: "#f3f4f6",
+  // Global public radio atmosphere
+  root.style.setProperty("--radio-atmosphere-display", config.radioAtmosphereEnabled === false ? "none" : "block");
+  root.style.setProperty("--radio-atmosphere-opacity", String(Math.max(0, Math.min(100, config.radioAtmosphereIntensity ?? 88)) / 100));
+  root.style.setProperty("--radio-atmosphere-blue", config.radioAtmosphereBlue || "#0757a6");
+  root.style.setProperty("--radio-atmosphere-yellow", config.radioAtmosphereYellow || "#e5bd20");
+
   // New Granular Defaults
   navItemColor: "#ffffff",
   navItemHoverColor: "#ffed32",
@@ -337,6 +348,10 @@ export const DEFAULT_THEME: ThemeConfig = {
   playerPageButtonBg: "#ffffff",
   playerPageButtonText: "#06172b",
   playerPageArtworkBg: "#102b49",
+  radioAtmosphereEnabled: true,
+  radioAtmosphereIntensity: 88,
+  radioAtmosphereBlue: "#0757a6",
+  radioAtmosphereYellow: "#e5bd20",
   schedulePageBg: "#ffffff",
   scheduleTabBg: "#252b36",
   scheduleTabTextColor: "#cbd5e1",
