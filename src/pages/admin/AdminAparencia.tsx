@@ -136,7 +136,7 @@ const AdminAparencia = () => {
       </div>
 
       <Tabs value={activeTab} onValueChange={onTabChange} className="space-y-8">
-        <div className="rounded-2xl p-4 sm:p-5 space-y-3" style={{ background: theme.adminSettingsBg || "#f1f5f9" }}>
+        <div className="rounded-2xl p-4 sm:p-5 space-y-3" style={{ background: `linear-gradient(135deg, ${theme.adminSettingsBg || "#f1f5f9"}, ${theme.adminSettingsBgEnd || "#e2e8f0"})` }}>
           <div>
             <h3 className="text-sm font-bold" style={{ color: theme.adminSettingsTitleColor || "#002e5d" }}>Áreas de personalização</h3>
             <p className="text-xs mt-1" style={{ color: theme.adminSettingsDescriptionColor || "#64748b" }}>Selecione uma área para configurar o site.</p>
@@ -722,7 +722,8 @@ const AdminAparencia = () => {
                     <div><h3 className="text-sm font-bold text-foreground">Aparência do menu de configurações</h3><p className="text-xs text-muted-foreground mt-1">Todas estas opções controlam os cartões de navegação exibidos nesta tela.</p></div>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
                       {[
-                        ["Fundo da área","adminSettingsBg","#f1f5f9"],
+                        ["Fundo do degradê (início)","adminSettingsBg","#f1f5f9"],
+                        ["Fundo do degradê (final)","adminSettingsBgEnd","#e2e8f0"],
                         ["Fundo dos cartões","adminSettingsCardBg","#ffffff"],
                         ["Borda dos cartões","adminSettingsCardBorder","#dbe3ee"],
                         ["Título e nomes","adminSettingsTitleColor","#002e5d"],
@@ -737,7 +738,7 @@ const AdminAparencia = () => {
                         </div>
                       ))}
                     </div>
-                    <div className="rounded-xl p-4" style={{ background: theme.adminSettingsBg || "#f1f5f9" }}>
+                    <div className="rounded-xl p-4" style={{ background: `linear-gradient(135deg, ${theme.adminSettingsBg || "#f1f5f9"}, ${theme.adminSettingsBgEnd || "#e2e8f0"})` }}>
                       <div className="grid grid-cols-2 gap-3">
                         <div className="rounded-lg border p-3" style={{ background: theme.adminSettingsCardBg || "#fff", borderColor: theme.adminSettingsCardBorder || "#dbe3ee", color: theme.adminSettingsTitleColor || "#002e5d" }}><Palette className="w-5 h-5 mb-2" style={{ color: theme.adminSettingsIconColor || "#d6a900" }}/><strong className="text-xs block">Cartão normal</strong><span className="text-[10px]" style={{ color: theme.adminSettingsDescriptionColor || "#64748b" }}>Descrição da seção</span></div>
                         <div className="rounded-lg border p-3" style={{ background: theme.adminSettingsActiveBg || "#002e5d", borderColor: theme.adminSettingsCardBorder || "#dbe3ee", color: theme.adminSettingsActiveText || "#fff" }}><Palette className="w-5 h-5 mb-2"/><strong className="text-xs block">Cartão selecionado</strong><span className="text-[10px] opacity-75">Prévia do estado ativo</span></div>
